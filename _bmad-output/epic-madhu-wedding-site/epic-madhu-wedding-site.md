@@ -66,7 +66,7 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 - **REQ-26 — Network failure:** IF the RSVP cannot be sent, THEN the form shall show "Couldn't send — please try again" and keep the entered values.
 - **REQ-27 — Spam:** IF a submission fills the honeypot field or exceeds the per-IP rate limit, THEN the system shall reject it unstored.
 - **REQ-28 — Wishes hidden by default:** The system shall keep every new wish off the public site until the couple approves it.
-- **REQ-29 — Wishes wall:** The site shall show approved wishes newest first, six at a time, with a "Show more" control.
+- **REQ-29 — Wishes wall:** The site shall show approved wishes newest first, in a swipeable row on phones and columns with "Show more" on desktop.
 - **REQ-30 — Empty wall:** WHILE no approved wishes exist, the wall shall show "Be the first to leave a wish" with a link to the RSVP form.
 - **REQ-31 — Wall failure:** IF the wishes cannot load, THEN the site shall hide the wishes section.
 - **REQ-32 — Admin password:** IF a wrong password is entered on `/admin`, THEN the system shall refuse access to RSVP and wish data.
@@ -140,4 +140,6 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 - Decision (2026-12-17): Revised `docs/DESIGN.md` replaces the self-drawing logo hero with a couple photo and written-in names, the two couple cards with one shared photo, and the calendar circle with a beating heart; REQ-09, REQ-12 and REQ-18 reworded, REQ-45 and REQ-46 added, S3–S5 re-sliced in place. The revised brief (now approved) agrees: seal as main mark, logo admin-only, and `docs/DESIGN.md` wins where the two differ.
 - Decision (2026-12-17): The calendar heart is the one allowed exception to DESIGN.md's "no hearts" rule; the owner will reword that rule.
 - Decision (2026-12-17): The Open Graph image is the wide hero photo (`hero-wide`).
+- Decision (2026-12-17): On phones the wishes wall is a guest-swiped row with snap points, never auto-moving; desktop keeps masonry with "Show more" after six (REQ-29 reworded).
+- Source conflict: `docs/DESIGN.md` layout row 7 still says phones show stacked wish cards with "Show more" after six; the owner's decision above supersedes it until DESIGN.md is updated.
 - Decision (2026-12-17): The intro and hero are split into two stories so each fits one sitting; the gallery stays inside the full-invitation story (validator suggestion to split it declined, since it is optional content).

@@ -18,14 +18,14 @@ refine = true
 id = 2
 type = "story"
 title = "The couple manages RSVPs and wishes, and guests read approved wishes"
-description = "The couple signs in on /admin to see totals and every RSVP stored by story 1, approve or hide the wishes guests left there, and export a CSV, and approved wishes appear on the public wishes wall; the Madhu logo heads /admin, its only use. The owner sets ADMIN_PASSWORD in Vercel."
+description = "The couple signs in on /admin to see totals and every RSVP stored by story 1, approve or hide the wishes guests left there, and export a CSV, and approved wishes appear on the public wishes wall; the Madhu logo heads /admin, its only use."
 verify = "On the deployed site, a wrong password is refused, a right one shows correct totals, approving a wish shows it on the wall at 360px, hiding it removes it, and Export CSV downloads every RSVP."
 covers = ["REQ-28", "REQ-29", "REQ-30", "REQ-31", "REQ-32", "REQ-33", "REQ-34", "REQ-35", "REQ-36"]
 invariants = ["INV-1", "INV-4", "INV-5"]
-context = ["docs/project-brief.md", "docs/DESIGN.md", "public/brand/logo-madhu.svg"]
+context = ["docs/project-brief.md", "docs/DESIGN.md", "docs/design/intro-mock.html", "public/brand/logo-madhu.svg"]
 references = ["brief — docs/project-brief.md#5-technical-approach-all-free-tier", "design — docs/DESIGN.md#layout--spacing", "design — docs/DESIGN.md#components", "design — docs/DESIGN.md#assets", "design — docs/design/intro-mock.html"]
 after = [1]
-hitl = true
+hitl = false
 risk = "medium"
 refine = true
 
