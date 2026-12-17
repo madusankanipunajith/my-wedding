@@ -46,16 +46,16 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 - **REQ-06 — Music failure:** IF the music fails to start, THEN the site shall continue the intro and hide the music button.
 - **REQ-07 — Mute anywhere:** WHEN the guest presses the music button, the site shall toggle the music between playing and muted.
 - **REQ-08 — Reduced motion:** WHILE the device requests reduced motion, the site shall replace film, clouds, movement, parallax, petals and digit rolls with fades.
-- **REQ-09 — Hero:** The hero shall show the Madhu logo, the couple's names, the wedding date, the venue town and a live countdown.
+- **REQ-09 — Hero:** The hero shall show the couple's photo, their names in script, the wedding date, the venue town and a live countdown.
 - **REQ-10 — Countdown time zone:** The countdown shall count down to the wedding date and time in Sri Lanka time (UTC+05:30) in every guest time zone.
 - **REQ-11 — After the time:** WHEN the wedding time passes, the hero shall show "Today is the day" on that day and "Just married" afterwards.
-- **REQ-12 — The couple:** The site shall show a bride card and a groom card, each with photo, name and parents' names.
+- **REQ-12 — The couple:** The site shall show one shared couple photo above the groom's and bride's names, each with their parents' names.
 - **REQ-13 — Our story:** The site shall show a timeline of milestones, each with a date, title, short text and optional photo.
 - **REQ-14 — Wedding details:** The site shall show the date on a calendar-week strip, the day's schedule, the venue, and the dress code when provided.
 - **REQ-15 — Directions:** WHEN the guest selects "Open in Google Maps", the site shall open the venue's Google Maps link.
 - **REQ-16 — Add to calendar:** WHEN the guest selects "Add to calendar", the site shall download an `.ics` event and offer a Google Calendar link.
 - **REQ-17 — Gallery:** WHEN gallery photos are configured, the site shall show a photo grid that opens a full-screen swipeable lightbox on tap.
-- **REQ-18 — Footer:** The footer shall show quick links, "© 2026 Madhusanka & Madhumadhavi" and "Designed and developed by Madhusanka Nipunajith".
+- **REQ-18 — Footer:** The footer shall show the wax seal, quick links, "© 2026 Madhusanka & Madhumadhavi" and "Designed and developed by Madhusanka Nipunajith".
 - **REQ-19 — Navigation:** WHEN the guest scrolls past the hero, the site shall show a slim navigation bar with links to each section.
 - **REQ-20 — Placeholders:** WHILE a content item is not yet provided, the site shall show a readable placeholder such as "Date to be announced".
 - **REQ-21 — RSVP fields:** The RSVP form shall collect full name, phone, attending, guest count when attending, side, and an optional wish.
@@ -82,6 +82,8 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 - **REQ-42 — Favicon:** The site shall use the M & M wax seal as its browser and home-screen icon.
 - **REQ-43 — Guest limit:** IF an attending guest claims fewer than 1 or more than 8 guests, THEN the system shall reject the RSVP.
 - **REQ-44 — Changed wish re-hidden:** WHEN a resubmitted RSVP changes its wish, the system shall hide that wish until the couple approves it again.
+- **REQ-45 — Faces stay clear:** The hero shall keep all text off the couple's faces at every screen width.
+- **REQ-46 — Wedding-day heart:** The calendar-week strip shall mark the wedding day with a beating heart.
 
 ## Story Coverage Matrix
 
@@ -89,9 +91,9 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 | --- | --- | --- | --- | --- |
 | **S1** | A guest submits or updates an RSVP on the deployed site and it lands in Neon; lays the shared page shell and content file | REQ-20, REQ-21, REQ-22, REQ-23, REQ-24, REQ-25, REQ-26, REQ-27, REQ-37, REQ-43, REQ-44 | INV-1, INV-4, INV-5, INV-6 | OKR-1, OKR-2 |
 | **S2** | The couple signs in on `/admin`, reads the headcount, approves wishes, and guests see them on the wall | REQ-28, REQ-29, REQ-30, REQ-31, REQ-32, REQ-33, REQ-34, REQ-35, REQ-36 | INV-1, INV-4, INV-5 | — |
-| **S3** | The hero logo draws itself above a live countdown in Sri Lanka time | REQ-09, REQ-10, REQ-11 | INV-3, INV-4, INV-5 | — |
-| **S4** | A guest taps the gate, music and the ballet film play, and the clouds reveal the hero | REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-08, REQ-40 | INV-2, INV-3, INV-4, INV-5 | — |
-| **S5** | A guest scrolls the full invitation, adds the wedding to a calendar, and shares a polished link | REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-38, REQ-39, REQ-41, REQ-42 | INV-3, INV-4, INV-5 | — |
+| **S3** | The couple's photo and written-in names open the hero above a live countdown in Sri Lanka time | REQ-09, REQ-10, REQ-11, REQ-45 | INV-3, INV-4, INV-5 | — |
+| **S4** | A guest taps the gate, music and the ballet film play, and the clouds hand over to the hero reveal | REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-08, REQ-40 | INV-2, INV-3, INV-4, INV-5 | — |
+| **S5** | A guest scrolls the full invitation, adds the wedding to a calendar, and shares a polished link | REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-38, REQ-39, REQ-41, REQ-42, REQ-46 | INV-3, INV-4, INV-5 | — |
 
 ## Done when
 
@@ -111,6 +113,8 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 - Non-goal: photo uploads by guests.
 - Touch point: Neon database `neon-cinereous-feather` via `STORAGE_DATABASE_URL`; provisioned already, consumed by S1 and S2.
 - Touch point: brand assets in `public/brand/` and the generator `scripts/build-brand.mjs`; consumed as-is, regenerated only with `npm run brand`.
+- Touch point: placeholder couple photos `docs/design/mock-assets/hero-tall.jpg`, `hero-wide.jpg`, `couple.jpg`; converted to WebP under `public/photos/` by S3 and S5, replaced by real photos later.
+- Non-goal: the Madhu logo on public pages; it appears only in the `/admin` header (S2).
 
 ## References
 
@@ -133,4 +137,7 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 - Decision (2026-12-17): One standalone epic, as the owner asked, instead of an initiative of three epics; hobby stakes, one builder, one page.
 - Decision (2026-12-17): No `prd-epic`, UX, or architecture specialist pass; the brief and the approved `docs/DESIGN.md` settle behaviour, design and API at hobby stakes.
 - Decision (2026-12-17): The RSVP story goes first because it proves the riskiest path (Vercel functions, Neon, production deploy) and lays the shared shell; admin and hero follow it, the intro follows the hero it reveals, and the remaining sections follow the hero their nav appears after.
+- Decision (2026-12-17): Revised `docs/DESIGN.md` replaces the self-drawing logo hero with a couple photo and written-in names, the two couple cards with one shared photo, and the calendar circle with a beating heart; REQ-09, REQ-12 and REQ-18 reworded, REQ-45 and REQ-46 added, S3–S5 re-sliced in place. The revised brief (now approved) agrees: seal as main mark, logo admin-only, and `docs/DESIGN.md` wins where the two differ.
+- Decision (2026-12-17): The calendar heart is the one allowed exception to DESIGN.md's "no hearts" rule; the owner will reword that rule.
+- Decision (2026-12-17): The Open Graph image is the wide hero photo (`hero-wide`).
 - Decision (2026-12-17): The intro and hero are split into two stories so each fits one sitting; the gallery stays inside the full-invitation story (validator suggestion to split it declined, since it is optional content).

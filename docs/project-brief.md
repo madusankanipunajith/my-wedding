@@ -1,6 +1,6 @@
 # Project Brief — Madhusanka & Madhumadhavi Wedding Website
 
-**Status:** Draft for approval
+**Status:** Approved. Visual and motion detail lives in `docs/DESIGN.md`, which wins where the two differ.
 **Owner:** Madhusanka Nipunajith
 **References:** https://www.savethedate.lk/adithya&dileepa, https://invitation.zenova.services/wedding/vikum-yasuri/invite/hdsCGvi5nR8OmpmLHYWPA
 
@@ -19,15 +19,15 @@ A single-page wedding invitation site that impresses guests, tells the couple's 
 ### In scope
 | # | Section | Contents |
 |---|---------|----------|
-| 1 | Intro gate | Full-screen envelope / "Tap to open our invitation". The tap unlocks background music (browsers block autoplay) and plays the opening transition. |
-| 2 | Hero | "Madhu" logo, couple's names, wedding date, live countdown (days / hours / minutes / seconds). |
-| 3 | The couple | Bride and groom cards with photo and parents' names. |
+| 1 | Intro | Wax-seal gate, "Tap to begin". The tap unlocks background music (browsers block autoplay) and plays a short ballet film of the couple, then clouds roll in and part to reveal the site. Skippable; repeat visits skip the film. |
+| 2 | Hero | Full-screen couple photo with the couple's names written over it in script, "are getting married", wedding date, venue town, and a live countdown (days / hours / minutes / seconds). No logo. |
+| 3 | The couple | One shared couple photo, with both names and their parents' names below it. |
 | 4 | Our story | Timeline of milestones (how we met → proposal → wedding) with photos. |
-| 5 | Wedding details | Date with a small calendar-week highlight, day schedule as a timeline (e.g. arrival, Poruwa, lunch, homecoming), venue with Google Maps link, "Add to calendar" button, dress code (optional). |
+| 5 | Wedding details | Date with a calendar-week strip where the wedding day sits inside a glowing, beating heart, day schedule as a timeline (e.g. arrival, Poruwa, lunch, homecoming), venue with Google Maps link, "Add to calendar" button, dress code (optional). |
 | 6 | Gallery | Optional couple photo grid. |
 | 7 | RSVP | Form (see §4). Shows a deadline. |
 | 8 | Wishes wall | Approved wishes, newest first, with animated cards. |
-| 9 | Footer | Quick links, "© 2026 Madhusanka & Madhumadhavi", **"Designed and developed by Madhusanka Nipunajith"**. |
+| 9 | Footer | Wax seal, quick links, "© 2026 Madhusanka & Madhumadhavi", **"Designed and developed by Madhusanka Nipunajith"**. |
 | 10 | Admin page (`/admin`) | Password-protected: view all RSVPs with totals, approve/hide wishes, export CSV. |
 
 Persistent UI: floating mute/unmute music button, sticky minimal nav.
@@ -35,15 +35,14 @@ Persistent UI: floating mute/unmute music button, sticky minimal nav.
 ### Out of scope (v1)
 Multi-language (Sinhala/Tamil), per-guest personalised links, email/SMS confirmations, paid custom domain, photo uploads by guests.
 
-## 3. Logo concept — "Madhu"
+## 3. Brand marks
 
-"Madhu" (මධු) means *honey / sweetness* — the shared root of both names makes it the natural centrepiece.
+"Madhu" (මධු) means *honey / sweetness*, the shared root of both names.
 
 - **Names (confirmed):** groom **Madhusanka**, bride **Madhumadhavi** (one word, lowercase second "m"). Both literally begin with "Madhu".
-- **Primary mark:** a large "Madhu" in flowing script, with "sanka" and "Madhavi" set as small serif endings that branch from it, one above and one below, so the shared word reads as both names (Madhu‑sanka, Madhu‑Madhavi). The whole mark sits inside a fine ring or floral wreath.
-- **Monogram (favicon / intro seal):** interlocked "M & M" inside a wax-seal circle.
-- **Optional motif:** a subtle honey-drop or honeycomb line accent nodding to the meaning of "Madhu".
-- **Deliverable:** hand-built SVG (scales cleanly, animatable — the logo can "draw itself" in the hero).
+- **Main mark: the wax seal** (`public/brand/seal-mm.svg`, design C "One M, one heart"): a single capital M for the shared "Madhu" with a heart in its V, and "MADHUSANKA" / "MADHUMADHAVI" around the ring. Used on the intro gate, nav, footer, section ornaments and favicon. May be revisited once the couple's photos are available (alternatives in `public/brand/seal-options/`).
+- **"Madhu" wordmark** (`public/brand/logo-madhu.svg`): kept for the admin page header only; not shown to guests.
+- **Motif:** a single honey drop as the recurring ornament.
 
 ## 4. Data and RSVP
 
@@ -68,7 +67,7 @@ Multi-language (Sinhala/Tamil), per-guest personalised links, email/SMS confirma
 |---|---|
 | Frontend | Existing Vite + React 19 + TypeScript project |
 | Styling | Tailwind CSS v4 (`@tailwindcss/vite`) |
-| Animation | Motion (Framer Motion): intro reveal, scroll-triggered fades/parallax, staggered cards, self-drawing SVG logo |
+| Animation | Motion (Framer Motion): intro film and cloud reveal, hero names writing in, scroll-triggered fades/parallax, staggered cards, beating heart on the date |
 | Hosting | Vercel Hobby (non-commercial personal use) on `*.vercel.app` |
 | Backend | Vercel Functions in `/api` (Node, TypeScript) |
 | Database | Neon Postgres via Vercel Marketplace, `@neondatabase/serverless` driver; connection string only on the server |
@@ -120,9 +119,10 @@ Multi-language (Sinhala/Tamil), per-guest personalised links, email/SMS confirma
 - [ ] Wedding date and time(s); RSVP deadline
 - [ ] Venue name, address, Google Maps link
 - [x] Names as they should appear: Madhusanka & Madhumadhavi
-- [ ] Full names with surnames, if wanted on the couple cards
+- [ ] Full names with surnames, if wanted in The Couple section
 - [ ] Parents' names for both
 - [ ] Our-story milestones (text + photos)
-- [ ] Couple photos (hero, cards, gallery)
+- [ ] Couple photos: hero (one tall and one wide crop), The Couple section, gallery. AI-generated placeholders are in use until then.
+- [ ] Clear full-length photos of both of you, if the intro film and seal should be regenerated to resemble you
 - [ ] Background music track
 - [ ] Colour palette: to be chosen from the UX designer's visual options

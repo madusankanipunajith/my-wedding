@@ -137,8 +137,9 @@ components:
 
 | File | Use |
 |---|---|
-| `public/brand/logo-madhu.svg` | Primary wordmark. Hero, footer, OG image, admin header. |
-| `public/brand/seal-mm.svg` | Wax seal (design C, "One M, one heart"). Intro gate, favicon (export 32/180/512 px PNGs), nav, section ornaments. |
+| `public/brand/logo-madhu.svg` | "Madhu" wordmark. Admin header only; not used on the public pages. |
+| `docs/design/mock-assets/hero-tall.jpg`, `hero-wide.jpg`, `couple.jpg` | Placeholder couple photos (AI-generated, matching the film couple). Move to `public/photos/` as WebP in the build; replaced by the couple's real photos later. |
+| `public/brand/seal-mm.svg` | Wax seal (design C, "One M, one heart"). The site's mark: intro gate, nav, footer, favicon (export 32/180/512 px PNGs), section ornaments. |
 | `public/brand/seal-options/` | Alternatives A–E in all palettes, kept for the later revisit. |
 | `docs/design/intro-mock.html` | Clickable prototype of the intro and every section; the motion reference. |
 | `docs/design/colour-directions.html`, `seal-options.html` | Decision records. |
@@ -150,13 +151,13 @@ Fonts: Great Vibes (script), Cormorant Garamond (headings and quotes, italic for
 
 ## Brand & Style
 
-A printed wedding invitation brought to life. Calm, airy and romantic, with one moment of theatre (the ballet film and cloud reveal) and quiet, confident motion afterwards. The brand idea is **"Madhu" — honey, sweetness, a shared beginning**: both names start with the same word, the logo makes that word the hero, and a single honey drop is the recurring ornament. Never cute or cartoonish: no bees, no hexagon patterns, no emoji.
+A printed wedding invitation brought to life. Calm, airy and romantic, with one moment of theatre (the ballet film and cloud reveal) and quiet, confident motion afterwards. The brand idea is **"Madhu" — honey, sweetness, a shared beginning**: both names start with the same word, the logo (admin only) makes that word its centre, and a single honey drop is the recurring ornament. The hero leads with the couple themselves: their photo and their full names. Never cute or cartoonish: no bees, no hexagon patterns, no emoji.
 
 ## Colors
 
 - **surface / surface-alt** — cream paper and a warmer band colour; sections alternate between them so the scroll has rhythm.
 - **ink** — all body text. **ink-muted** — captions, labels, parents' names.
-- **primary** — the logo, headings, primary buttons, countdown digits. The strongest colour on the page; keep it to roughly 10% of any screen.
+- **primary** — the hero names, the logo, headings, primary buttons, countdown digits. The strongest colour on the page; keep it to roughly 10% of any screen.
 - **accent** — gold for hairlines, the honey drop, dividers, button outlines, the timeline spine. Decorative only: it fails text contrast. Use **accent-ink** whenever gold text is needed (script section titles, kicker labels).
 - **highlight / highlight-soft** — blush: the hero glow (`radial-gradient` of `highlight-soft` into `surface`), selected states, the "attending" chip. Never for text.
 - **wax trio + seal-letter** — the seal only.
@@ -166,7 +167,7 @@ All text pairs meet WCAG AA (checked by the generator: ink 12.7:1, primary 6.8:1
 
 ## Typography
 
-- **Great Vibes** is reserved for three things: the logo, section titles ("Our Story", "Wedding Details", "Wishes"), and the intro (the names on the gate, "Two hearts, one dance"). Never for paragraphs, buttons or numbers.
+- **Great Vibes** is reserved for: the hero names, the logo, section titles ("Our Story", "Wedding Details", "Wishes"), and the intro (the names on the gate, "Two hearts, one dance"). Never for paragraphs, buttons or numbers.
 - Every section title is a pair: a script word in `accent-ink` above a `display-md` subtitle in `primary` (e.g. *Our Story* / "Two names, one beginning").
 - `label-caps` for kickers, countdown units, form labels and buttons.
 - Body copy stays within `text-max` (640px) and is centred only in short blocks (three lines or fewer); longer copy is left-aligned.
@@ -179,14 +180,14 @@ Mobile-first at 360–430px, single column, `margin-mobile` gutters, `section-ga
 | # | Section | Mobile | Desktop (≥ 768px) |
 |---|---|---|---|
 | 0 | **Intro** | Gate: seal + names + "Tap to begin", centred on `surface`. Then the full-screen ballet film and the cloud reveal (see Motion). | Film centred at full height with feathered edges on a warm gradient. |
-| 1 | **Hero** | 100svh. Logo (max 320px) → kicker "are getting married" → date (`display-md`) → venue town → countdown row of four tiles → small scroll cue (thin gold line that drips a honey drop). Blush glow behind the logo. | Logo 440px; optional couple photo as a soft-masked arch to the right of the logo (two columns). |
-| 2 | **The couple** | Two stacked cards: arch-masked photo, name (`display-lg`), "Beloved son/daughter of …" in `ink-muted`. Seal ornament between the cards. | Side by side with the seal centred between them. |
+| 1 | **Hero** | Full-bleed couple photo panel, 88svh (min 520px), tall crop (`hero-tall`, 9:16). **Top, over the sky:** kicker "Together with their families" (`label-caps`, `accent-ink`), then the names in Great Vibes on three lines ("Madhusanka" / "&" / "Madhumadhavi", `clamp(50px, 13.5vw, 84px)`, `primary`, ampersand 0.62em in `accent-ink`). **Bottom band:** "are getting married", date (`display-md`), venue town. A cream fade at the top (0.8 → 0 over 46%) and a cream fade at the bottom (from 62%) keep text readable without covering faces; text also gets a soft cream `text-shadow`. Countdown tiles overlap the photo's bottom edge by 36px, then the scroll cue. No logo in the hero. | Wide crop (`hero-wide`, 16:9) via `<picture>` at aspect ≥ 1:1; names on one line with the "&" between. |
+| 2 | **The couple** | One shared couple photo in the arch shape (`min(86vw, 440px)`, 3:4, `object-position: 50% 25%`, soft warm shadow) with the clip-path uncover reveal. Below it, stacked: "Madhusanka" + "Beloved son of …", the seal ornament, "Madhumadhavi" + "Beloved daughter of …". | From 640px the two names sit side by side with the seal between them, under the photo. |
 | 3 | **Our story** | Vertical timeline: gold spine on the left, milestone dots, each milestone = date label, title, two lines, optional photo. | Spine centred, milestones alternate left and right. |
-| 4 | **Wedding details** | Calendar-week strip with the wedding day circled in gold → schedule timeline (time in `accent-ink`, event in `ink`) → venue card with "Open in Google Maps" + "Add to calendar" buttons → dress code line. | Calendar + schedule left, venue card with an embedded static map image right. |
+| 4 | **Wedding details** | Calendar-week strip with the wedding day inside a glowing, beating heart → schedule timeline (time in `accent-ink`, event in `ink`) → venue card with "Open in Google Maps" + "Add to calendar" buttons → dress code line. | Calendar + schedule left, venue card with an embedded static map image right. |
 | 5 | **Gallery** *(optional)* | Two-column grid, alternating tall and square tiles; tap opens a full-screen swipeable lightbox. | Three columns. |
 | 6 | **RSVP** | Card on `surface-alt`. Deadline in the kicker. Fields: name, phone, attending (two large toggle chips), guest count (− / + stepper, shown only when attending), side (two chips), wish (textarea, 500-char counter). Full-width primary button. | Card max 560px, centred. |
 | 7 | **Wishes wall** | Stacked wish cards, newest first, "Show more" after six. | Masonry, two or three columns. |
-| 8 | **Footer** | Small logo, quick links, "© 2026 Madhusanka & Madhumadhavi", "Designed and developed by Madhusanka Nipunajith" in `ink-muted`. | Same, single row for links. |
+| 8 | **Footer** | Wax seal (76px, soft drop shadow), quick links, "© 2026 Madhusanka & Madhumadhavi", "Designed and developed by Madhusanka Nipunajith" in `ink-muted`. | Same, single row for links. |
 | — | **Persistent** | Music button bottom-right (48px, safe-area aware). Nav: hidden at top; after the hero a slim bar slides in with the seal monogram + section links in a horizontal scroll. | Nav links fully visible. |
 | — | **/admin** | Plain and functional with the same tokens: password field → totals (families attending, total guests, bride side, groom side) → RSVP table → wishes list with Approve / Hide toggles → "Export CSV". No decorative motion. | Table full width. |
 
@@ -214,28 +215,27 @@ Library: Motion (`motion/react`). Animate only `transform`, `opacity`, `clip-pat
    - Phone (aspect ≤ 9:16): video `object-fit: cover`, full screen.
    - Wider screens: video full height, centred, left/right edges feathered with a mask into a warm radial gradient (`#FCEEDB → #F0D9C2 → #E4C6AB`).
 4. **Clouds (when 1.4s of video remain, during the embrace):** 11 cloud images roll in from all sides to cover the screen (1200ms, 40ms stagger, `ease-out-soft`); the film blurs and fades under them; a cream fog rises to full at the end of the roll-in.
-5. **Reveal:** the intro background turns transparent (the site is already rendered underneath), clouds part outwards and scale up while fading (1500ms, `ease-in-out-silk`), the fog clears, and the hero logo starts drawing 450ms into the part. The overlay unmounts when the clouds finish.
+5. **Reveal:** the intro background turns transparent (the site is already rendered underneath), clouds part outwards and scale up while fading (1500ms, `ease-in-out-silk`), the fog clears, and the hero reveal starts 450ms into the part. The overlay unmounts when the clouds finish.
 
-**Fallbacks:** if `play()` rejects or the video errors, skip straight to the clouds. If audio fails, the intro continues and the music button is hidden. Skip → 400ms fade of the whole overlay, then the logo draws.
+**Fallbacks:** if `play()` rejects or the video errors, skip straight to the clouds. If audio fails, the intro continues and the music button is hidden. Skip → 400ms fade of the whole overlay, then the hero reveal plays.
 
 **Repeat visits:** record the first full play in `localStorage`; later visits show the gate (tap still needed for music) and go straight to the clouds reveal, skipping the film.
 
 The page content is already rendered behind the overlay, so nothing waits on the animation.
 
-### Self-drawing logo (hero, about 3s)
-1. `.logo-script`: `pathLength="1"`, stroke `primary` at 1.2px, fill transparent, `stroke-dashoffset` 1 → 0 over 2.2s `ease-in-out-silk`.
-2. In the last 600ms of the draw, fade the fill in (0 → 1) while the stroke fades out, so the handwriting "inks in".
-3. `.logo-fork`: draws (dashoffset) over 500ms, starting at 1.9s.
-4. `.logo-drop`: starts at 2.3s — falls from y −14px with a spring (stiffness 300, damping 14), squashes slightly (scaleY 0.85) on landing, then settles.
-5. `.logo-ending-groom`, then `.logo-ending-bride`: opacity 0 → 1, x −6px → 0, 500ms, 120ms apart.
-6. Then kicker, date and countdown rise in (standard reveal, stagger 80ms).
+### Hero reveal (about 3.5s)
+1. **Photo settles:** the couple photo scales 1.12 → 1 over 7s (`ease-out-soft`), a slow Ken Burns push-out.
+2. **Names write in:** "Madhusanka" is revealed left to right with `clip-path: inset(-30% 100% -30% -10%)` → `inset(-30% -10% -30% -10%)` plus blur 4px → 0, 1.4s `ease-in-out-silk`, starting at 300ms (the negative insets keep Great Vibes swashes from being clipped).
+3. **Ampersand:** at 1.5s, opacity 0 → 1 and scale 0.6 → 1 with a soft overshoot (600ms).
+4. **"Madhumadhavi"** writes in the same way at 1.8s over 1.5s.
+5. "Together with their families" is visible from the start; "are getting married", date, venue and countdown rise in from 3.1s (standard reveal, stagger 90ms).
 
 ### Scroll reveals
 - **Standard reveal** (all text blocks, cards): opacity 0 → 1, y `reveal-distance` → 0, `duration-base`, `ease-out-soft`. Triggers when 20% of the element is in view, plays once. Children stagger by `stagger`.
 - **Section titles:** the script word fades in with letter-spacing 0.08em → 0 over 900ms; the subtitle follows 150ms later.
 - **Photos:** `clip-path: inset(100% 0 0 0)` → `inset(0)` with an inner scale 1.08 → 1 over `duration-slow`, like a photo being uncovered.
 - **Story timeline:** the gold spine is a `scaleY` tied to the section's scroll progress (it grows as you scroll); each milestone dot pops in (scale 0 → 1, spring) when the spine reaches it, and its card slides from ±40px on the x axis.
-- **Calendar:** the gold circle around the wedding day draws itself (stroke dashoffset, 900ms) when the section is in view.
+- **Calendar heart:** a 58px heart (24×24 viewBox path, stroke `highlight` 1.3, fill `highlight-soft`) sits behind the wedding day, whose number turns `primary` and semibold. On reveal the outline draws itself (dashoffset, 1.1s `ease-in-out-silk`, 300ms delay), the fill fades to 0.9 (800ms, at 1.2s), then from 1.6s it beats in a loop: a double "lub-dub" pulse (scale 1 → 1.12 → 1 → 1.07 → 1 over 1.6s) with a matching blush-and-gold glow (`drop-shadow` 3px → 10px + 18px). Reduced motion: drawn and filled, no beat.
 - **Parallax** (desktop only): hero glow and ornaments move at 0.15× scroll speed.
 - **Countdown:** each digit change rolls vertically (old digit up and out, new digit up and in, 400ms).
 
@@ -250,7 +250,7 @@ The page content is already rendered behind the overlay, so nothing waits on the
 - **Nav:** hides when scrolling down and slides back in when scrolling up (250ms).
 
 ### Reduced motion (`prefers-reduced-motion: reduce`)
-The tap goes straight to a 400ms crossfade into the site (no film, no clouds); the logo appears fully inked with a 400ms fade; reveals become opacity only (no movement); parallax, petals, spine growth and digit rolls are off. The music still requires the tap.
+The tap goes straight to a 400ms crossfade into the site (no film, no clouds); the hero photo and names appear without the zoom or write-in; reveals become opacity only (no movement); parallax, petals, spine growth and digit rolls are off. The music still requires the tap.
 
 ## Components
 
@@ -263,7 +263,7 @@ The tap goes straight to a 400ms crossfade into the site (no film, no clouds); t
 
 ## Do's and Don'ts
 
-- **Do** keep at least one screen of pure breathing room around the logo in the hero.
+- **Do** keep hero text in the photo's sky and bottom band; never place text over the couple's faces.
 - **Do** keep every tap target at least 48px tall and the music button clear of iOS safe areas.
 - **Do** compress photos to WebP (hero ≤ 200KB, others ≤ 120KB) with blurred placeholders.
 - **Do** use the couple's real content; placeholders read "Date to be announced", never lorem ipsum.
