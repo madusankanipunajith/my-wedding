@@ -122,10 +122,10 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 ## Notes
 
 - Assumption: All couple-supplied content (date, venue, names, parents, story, photos, music) lives in one typed content file with placeholders until supplied.
-- Assumption: The per-IP rate limit is 5 RSVP submissions per IP per 10 minutes, counted in Neon because serverless instances share no memory.
+- Decision (2026-12-17): The per-IP rate limit is 5 RSVP submissions per IP per 10 minutes, counted in Neon because serverless instances share no memory.
 - Assumption: The admin password is sent with each admin API request and kept only for the browser tab's session.
 - Assumption: Admin totals count "families attending" as RSVPs with attending = yes, and "total guests" as the sum of their guest counts.
-- Assumption: The database schema is applied by an `npm run db:migrate` script using `STORAGE_DATABASE_URL_UNPOOLED` from `.env.local`, so no manual SQL Editor step is needed.
+- Decision (2026-12-17): The database schema is applied by an `npm run db:migrate` script using `STORAGE_DATABASE_URL_UNPOOLED` from `.env.local`, so no manual SQL Editor step is needed.
 - Open question: Which licensed or royalty-free music track plays? Owner: the couple; a placeholder track ships until then.
 - Decision (2026-12-17): One RSVP may claim 1 to 8 guests (REQ-43).
 - Decision (2026-12-17): A resubmitted RSVP with a changed wish hides that wish until re-approved (REQ-44).
