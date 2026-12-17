@@ -1,0 +1,75 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Guests RSVP and the couple's headcount is stored"
+description = "A guest fills the RSVP card on the deployed site and the answer is saved in Neon, with a resubmission from the same phone updating it. Lays the shared base the later stories fill: page shell with fixed section slots, design tokens, fonts, Tailwind, Motion, the placeholder content file, the /api Neon connection, and db/schema.sql applied by npm run db:migrate."
+verify = "On the deployed site on a 360px phone, submit an RSVP in under 60 seconds, see the thank-you, resubmit with the same phone and a new guest count, and find one updated row in Neon."
+covers = ["REQ-20", "REQ-21", "REQ-22", "REQ-23", "REQ-24", "REQ-25", "REQ-26", "REQ-27", "REQ-37", "REQ-43", "REQ-44"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-4", "INV-5", "INV-6"]
+context = ["docs/project-brief.md", "docs/DESIGN.md", "docs/guides/deploy-github-project-to-vercel.md"]
+references = ["brief — docs/project-brief.md#4-data-and-rsvp", "brief — docs/project-brief.md#5-technical-approach-all-free-tier", "design — docs/DESIGN.md#colors", "design — docs/DESIGN.md#typography", "design — docs/DESIGN.md#layout--spacing", "design — docs/DESIGN.md#interaction-states", "design — docs/DESIGN.md#components", "design — docs/design/intro-mock.html"]
+after = []
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "The couple manages RSVPs and wishes, and guests read approved wishes"
+description = "The couple signs in on /admin to see totals and every RSVP stored by story 1, approve or hide the wishes guests left there, and export a CSV, and approved wishes appear on the public wishes wall. The owner sets ADMIN_PASSWORD in Vercel."
+verify = "On the deployed site, a wrong password is refused, a right one shows correct totals, approving a wish shows it on the wall at 360px, hiding it removes it, and Export CSV downloads every RSVP."
+covers = ["REQ-28", "REQ-29", "REQ-30", "REQ-31", "REQ-32", "REQ-33", "REQ-34", "REQ-35", "REQ-36"]
+invariants = ["INV-1", "INV-4", "INV-5"]
+context = ["docs/project-brief.md", "docs/DESIGN.md"]
+references = ["brief — docs/project-brief.md#5-technical-approach-all-free-tier", "design — docs/DESIGN.md#layout--spacing", "design — docs/DESIGN.md#components", "design — docs/design/intro-mock.html"]
+after = [1]
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Guests see the couple's logo draw itself above a live countdown"
+description = "The hero shows the self-drawing Madhu logo, names, date, venue town and a countdown to the wedding in Sri Lanka time, switching to \"Today is the day\" and \"Just married\" when the time passes."
+verify = "On a 360px phone and desktop, the logo draws itself, the countdown matches Sri Lanka time from a browser set to another time zone, and moving the clock past the wedding time shows the right message."
+covers = ["REQ-09", "REQ-10", "REQ-11"]
+invariants = ["INV-3", "INV-4", "INV-5"]
+context = ["docs/DESIGN.md", "docs/design/intro-mock.html", "public/brand/logo-madhu.svg"]
+references = ["design — docs/DESIGN.md#self-drawing-logo-hero-about-3s", "design — docs/DESIGN.md#components", "design — docs/DESIGN.md#layout--spacing", "design — docs/design/intro-mock.html"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Guests tap open the invitation to music and the ballet intro"
+description = "A guest taps the wax-seal gate, music starts and the ballet film rolls into the cloud reveal that hands over to the hero's logo draw, with skip, repeat-visit, failure, mute and reduced-motion paths as designed."
+verify = "On an iPhone and a 360px Android phone, the tap starts music and the film, the clouds reveal the drawing logo, mute works in every section, a second visit skips the film, and a reduced-motion device gets the crossfade."
+covers = ["REQ-01", "REQ-02", "REQ-03", "REQ-04", "REQ-05", "REQ-06", "REQ-07", "REQ-08", "REQ-40"]
+invariants = ["INV-2", "INV-3", "INV-4", "INV-5"]
+context = ["docs/DESIGN.md", "docs/design/intro-mock.html", "docs/design/mock-assets/ballet-pirouette.mp4", "docs/design/mock-assets/ballet-poster.jpg", "docs/design/mock-assets/cloud-1.png", "docs/design/mock-assets/cloud-2.png", "docs/design/mock-assets/cloud-3.png", "public/brand/seal-mm.svg"]
+references = ["design — docs/DESIGN.md#ballet-film-intro-about-75s-first-visit-only", "design — docs/DESIGN.md#interaction-states", "design — docs/DESIGN.md#reduced-motion-prefers-reduced-motion-reduce", "design — docs/design/intro-mock.html"]
+after = [3]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Guests read the whole invitation and share a polished link"
+description = "A guest scrolls the couple, our story, wedding details and gallery sections with their reveals, opens the venue map, adds the wedding to a calendar, and moves around with the sticky nav and footer. A shared WhatsApp link shows the Open Graph preview and the seal favicon."
+verify = "On the deployed site at 360px and desktop, every section renders without horizontal scroll, Add to calendar downloads a valid .ics, Google Maps opens the venue, and a WhatsApp share shows the title and image."
+covers = ["REQ-12", "REQ-13", "REQ-14", "REQ-15", "REQ-16", "REQ-17", "REQ-18", "REQ-19", "REQ-38", "REQ-39", "REQ-41", "REQ-42"]
+invariants = ["INV-3", "INV-4", "INV-5"]
+context = ["docs/DESIGN.md", "docs/design/intro-mock.html", "docs/project-brief.md", "public/brand/seal-mm.svg"]
+references = ["design — docs/DESIGN.md#layout--spacing", "design — docs/DESIGN.md#scroll-reveals", "design — docs/DESIGN.md#components", "design — docs/DESIGN.md#assets", "design — docs/design/intro-mock.html", "brief — docs/project-brief.md#6-non-functional-requirements"]
+after = [3]
+hitl = false
+risk = "medium"
+refine = true

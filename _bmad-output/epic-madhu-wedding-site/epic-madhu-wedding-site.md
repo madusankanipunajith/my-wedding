@@ -1,0 +1,136 @@
+---
+type: epic
+title: "Guests open, read, and RSVP to the Madhu wedding invitation"
+okrs: [OKR-1, OKR-2]
+invariants: [INV-1, INV-2, INV-3, INV-4, INV-5, INV-6]
+sources: [docs/project-brief.md, docs/DESIGN.md]
+companions: [docs/DESIGN.md, docs/project-brief.md, docs/design/intro-mock.html]
+after: []
+refined: true
+risk: high
+---
+
+# Guests open, read, and RSVP to the Madhu wedding invitation
+
+## Description
+
+A single-page wedding invitation for Madhusanka & Madhumadhavi on Vercel: a tap-to-open intro with music, the couple's story and every wedding detail, an RSVP form backed by Neon Postgres, a moderated wishes wall, and a password-protected `/admin` page. Scope, data and API come from [docs/project-brief.md](../../docs/project-brief.md); look, feel and motion from [docs/DESIGN.md](../../docs/DESIGN.md).
+
+## Outcome
+
+Guests open the link on their phone, enjoy the invitation, and RSVP in under a minute, while the couple sees a reliable headcount at zero running cost.
+
+## OKRs
+
+| ID | Measure | Baseline | Passable | Good | Excellent | How Measured | Owning Stories |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| OKR-1 | Time for a guest to complete an RSVP on a phone | none (new site) | ≤ 90 s | ≤ 60 s | ≤ 40 s | Timed run on a 360px phone from RSVP section to thank-you, at story sign-off | S1 |
+| OKR-2 | Monthly running cost | none (new site) | $0 | $0 | $0 | Vercel and Neon billing pages, checked monthly until the wedding | S1 |
+
+## Invariants
+
+- **INV-1 — Secrets stay on the server:** The browser bundle shall never contain the database connection string or the admin password.
+- **INV-2 — Nothing before the tap:** The site shall start no sound and no animation other than the idle seal before the guest activates the intro gate.
+- **INV-3 — Reading never waits:** IF an animation is running, THEN the site shall still make content readable within 300 ms of entering view.
+- **INV-4 — One design system:** Every screen shall use the colours, fonts, components and motion rules defined in `docs/DESIGN.md`.
+- **INV-5 — Tap targets:** Every interactive control shall be at least 48 px tall.
+- **INV-6 — Free to run:** The project shall use no paid service.
+
+## Requirements
+
+- **REQ-01 — Intro gate:** WHEN a guest opens the site, the site shall show a full-screen gate that waits for a tap, Enter, or Space.
+- **REQ-02 — Tap starts the show:** WHEN the guest activates the gate, the site shall start the music and the opening film within that same activation.
+- **REQ-03 — Repeat visit:** WHEN a guest who already watched the film activates the gate, the site shall skip the film and play the cloud reveal.
+- **REQ-04 — Skip intro:** WHEN the guest selects "Skip intro", the site shall fade out the intro and reveal the hero.
+- **REQ-05 — Film failure:** IF the film fails to play, THEN the site shall go straight to the cloud reveal.
+- **REQ-06 — Music failure:** IF the music fails to start, THEN the site shall continue the intro and hide the music button.
+- **REQ-07 — Mute anywhere:** WHEN the guest presses the music button, the site shall toggle the music between playing and muted.
+- **REQ-08 — Reduced motion:** WHILE the device requests reduced motion, the site shall replace film, clouds, movement, parallax, petals and digit rolls with fades.
+- **REQ-09 — Hero:** The hero shall show the Madhu logo, the couple's names, the wedding date, the venue town and a live countdown.
+- **REQ-10 — Countdown time zone:** The countdown shall count down to the wedding date and time in Sri Lanka time (UTC+05:30) in every guest time zone.
+- **REQ-11 — After the time:** WHEN the wedding time passes, the hero shall show "Today is the day" on that day and "Just married" afterwards.
+- **REQ-12 — The couple:** The site shall show a bride card and a groom card, each with photo, name and parents' names.
+- **REQ-13 — Our story:** The site shall show a timeline of milestones, each with a date, title, short text and optional photo.
+- **REQ-14 — Wedding details:** The site shall show the date on a calendar-week strip, the day's schedule, the venue, and the dress code when provided.
+- **REQ-15 — Directions:** WHEN the guest selects "Open in Google Maps", the site shall open the venue's Google Maps link.
+- **REQ-16 — Add to calendar:** WHEN the guest selects "Add to calendar", the site shall download an `.ics` event and offer a Google Calendar link.
+- **REQ-17 — Gallery:** WHEN gallery photos are configured, the site shall show a photo grid that opens a full-screen swipeable lightbox on tap.
+- **REQ-18 — Footer:** The footer shall show quick links, "© 2026 Madhusanka & Madhumadhavi" and "Designed and developed by Madhusanka Nipunajith".
+- **REQ-19 — Navigation:** WHEN the guest scrolls past the hero, the site shall show a slim navigation bar with links to each section.
+- **REQ-20 — Placeholders:** WHILE a content item is not yet provided, the site shall show a readable placeholder such as "Date to be announced".
+- **REQ-21 — RSVP fields:** The RSVP form shall collect full name, phone, attending, guest count when attending, side, and an optional wish.
+- **REQ-22 — RSVP deadline:** The RSVP section shall show the RSVP deadline.
+- **REQ-23 (OKR-1) — RSVP stored:** WHEN a guest submits a valid RSVP, the system shall store it and show a thank-you with the guest's first name.
+- **REQ-24 — One RSVP per phone:** WHEN a guest submits an RSVP with a phone number already stored, the system shall replace that RSVP.
+- **REQ-25 — Invalid input:** IF a submitted field is missing or invalid, THEN the system shall reject the RSVP and show a message beside that field.
+- **REQ-26 — Network failure:** IF the RSVP cannot be sent, THEN the form shall show "Couldn't send — please try again" and keep the entered values.
+- **REQ-27 — Spam:** IF a submission fills the honeypot field or exceeds the per-IP rate limit, THEN the system shall reject it unstored.
+- **REQ-28 — Wishes hidden by default:** The system shall keep every new wish off the public site until the couple approves it.
+- **REQ-29 — Wishes wall:** The site shall show approved wishes newest first, six at a time, with a "Show more" control.
+- **REQ-30 — Empty wall:** WHILE no approved wishes exist, the wall shall show "Be the first to leave a wish" with a link to the RSVP form.
+- **REQ-31 — Wall failure:** IF the wishes cannot load, THEN the site shall hide the wishes section.
+- **REQ-32 — Admin password:** IF a wrong password is entered on `/admin`, THEN the system shall refuse access to RSVP and wish data.
+- **REQ-33 — Admin totals:** WHEN the couple signs in on `/admin`, the page shall show families attending, total guests, bride-side and groom-side totals.
+- **REQ-34 — Admin list:** WHEN the couple signs in on `/admin`, the page shall list every RSVP with its last-updated time.
+- **REQ-35 — Moderate wishes:** WHEN the couple approves or hides a wish on `/admin`, the system shall show or remove it on the public wall.
+- **REQ-36 — Export:** WHEN the couple selects "Export CSV", the system shall download every RSVP as a CSV file.
+- **REQ-37 (OKR-2) — Deploy:** The site and its API shall deploy to Vercel from the repository on free tiers.
+- **REQ-38 — Phone and desktop:** The site shall render every section without horizontal scrolling on a 360 px wide phone and on desktop.
+- **REQ-39 — Share preview:** WHEN the link is shared on WhatsApp, the preview shall show the site's Open Graph title and image.
+- **REQ-40 — Music loads late:** The site shall start loading the music only after the guest activates the intro gate.
+- **REQ-41 — Light photos:** The site shall serve photos as WebP and load gallery photos only as they approach the screen.
+- **REQ-42 — Favicon:** The site shall use the M & M wax seal as its browser and home-screen icon.
+- **REQ-43 — Guest limit:** IF an attending guest claims fewer than 1 or more than 8 guests, THEN the system shall reject the RSVP.
+- **REQ-44 — Changed wish re-hidden:** WHEN a resubmitted RSVP changes its wish, the system shall hide that wish until the couple approves it again.
+
+## Story Coverage Matrix
+
+| Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
+| --- | --- | --- | --- | --- |
+| **S1** | A guest submits or updates an RSVP on the deployed site and it lands in Neon; lays the shared page shell and content file | REQ-20, REQ-21, REQ-22, REQ-23, REQ-24, REQ-25, REQ-26, REQ-27, REQ-37, REQ-43, REQ-44 | INV-1, INV-4, INV-5, INV-6 | OKR-1, OKR-2 |
+| **S2** | The couple signs in on `/admin`, reads the headcount, approves wishes, and guests see them on the wall | REQ-28, REQ-29, REQ-30, REQ-31, REQ-32, REQ-33, REQ-34, REQ-35, REQ-36 | INV-1, INV-4, INV-5 | — |
+| **S3** | The hero logo draws itself above a live countdown in Sri Lanka time | REQ-09, REQ-10, REQ-11 | INV-3, INV-4, INV-5 | — |
+| **S4** | A guest taps the gate, music and the ballet film play, and the clouds reveal the hero | REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-08, REQ-40 | INV-2, INV-3, INV-4, INV-5 | — |
+| **S5** | A guest scrolls the full invitation, adds the wedding to a calendar, and shares a polished link | REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-38, REQ-39, REQ-41, REQ-42 | INV-3, INV-4, INV-5 | — |
+
+## Done when
+
+- The production `*.vercel.app` site runs with no paid service, and Vercel and Neon billing both show $0 (OKR-2, INV-6).
+- On a 360 px phone, tapping the intro plays music and the opening animation, and the music button mutes in every section (INV-2).
+- An RSVP submitted on the live site appears in Neon, and resubmitting with the same phone updates that row instead of adding one.
+- A timed RSVP on a 360 px phone completes in 60 seconds or less (OKR-1).
+- A new wish stays off the public wall until approved on `/admin`, and `/admin` rejects a wrong password and shows correct totals.
+- A production bundle search finds neither `STORAGE_DATABASE_URL`'s value nor `ADMIN_PASSWORD`'s value (INV-1).
+
+## Boundaries
+
+- Non-goal: Sinhala or Tamil translations.
+- Non-goal: per-guest personalised links.
+- Non-goal: email or SMS confirmations.
+- Non-goal: a paid custom domain.
+- Non-goal: photo uploads by guests.
+- Touch point: Neon database `neon-cinereous-feather` via `STORAGE_DATABASE_URL`; provisioned already, consumed by S1 and S2.
+- Touch point: brand assets in `public/brand/` and the generator `scripts/build-brand.mjs`; consumed as-is, regenerated only with `npm run brand`.
+
+## References
+
+- brief — docs/project-brief.md, sections 2 Scope, 4 Data and RSVP, 5 Technical approach, 8 Acceptance criteria
+- design — docs/DESIGN.md
+- design — docs/design/intro-mock.html (motion reference for the intro and every section)
+- guide — docs/guides/deploy-github-project-to-vercel.md
+
+## Notes
+
+- Assumption: All couple-supplied content (date, venue, names, parents, story, photos, music) lives in one typed content file with placeholders until supplied.
+- Assumption: The per-IP rate limit is 5 RSVP submissions per IP per 10 minutes, counted in Neon because serverless instances share no memory.
+- Assumption: The admin password is sent with each admin API request and kept only for the browser tab's session.
+- Assumption: Admin totals count "families attending" as RSVPs with attending = yes, and "total guests" as the sum of their guest counts.
+- Assumption: The database schema is applied by an `npm run db:migrate` script using `STORAGE_DATABASE_URL_UNPOOLED` from `.env.local`, so no manual SQL Editor step is needed.
+- Open question: Which licensed or royalty-free music track plays? Owner: the couple; a placeholder track ships until then.
+- Decision (2026-12-17): One RSVP may claim 1 to 8 guests (REQ-43).
+- Decision (2026-12-17): A resubmitted RSVP with a changed wish hides that wish until re-approved (REQ-44).
+- Decision (2026-12-17): The intro follows `docs/DESIGN.md` (wax-seal gate, ballet film, cloud reveal), replacing the brief's "envelope".
+- Decision (2026-12-17): One standalone epic, as the owner asked, instead of an initiative of three epics; hobby stakes, one builder, one page.
+- Decision (2026-12-17): No `prd-epic`, UX, or architecture specialist pass; the brief and the approved `docs/DESIGN.md` settle behaviour, design and API at hobby stakes.
+- Decision (2026-12-17): The RSVP story goes first because it proves the riskiest path (Vercel functions, Neon, production deploy) and lays the shared shell; admin and hero follow it, the intro follows the hero it reveals, and the remaining sections follow the hero their nav appears after.
+- Decision (2026-12-17): The intro and hero are split into two stories so each fits one sitting; the gallery stays inside the full-invitation story (validator suggestion to split it declined, since it is optional content).
