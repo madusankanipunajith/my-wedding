@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Intro mock — Madhusanka &amp; Madhumadhavi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --surface:#FFF8EE;--alt:#F8EAD8;--ink:#3D2B1F;--muted:#6F5A4B;--primary:#7A4E1D;--on-primary:#FFF8EE;
+  --accent:#D4A24C;--accent-ink:#8F6420;--blush:#C98B8B;--blush-soft:#F4DEDA;--border:#EEDCC4;
+  --ease-soft:cubic-bezier(.22,1,.36,1);--ease-silk:cubic-bezier(.65,0,.35,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--surface);color:var(--ink);font:400 16px/1.7 'Jost',sans-serif;overflow-x:hidden}
+body.locked{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.script{font-family:'Great Vibes',cursive;font-weight:400;color:var(--accent-ink);line-height:1}
+.display{font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--primary);line-height:1.2}
+.caps{font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase}
+
+/* ================= INTRO ================= */
+.intro{position:fixed;inset:0;z-index:50;background:var(--surface);overflow:hidden}
+.glow{position:absolute;left:50%;top:58%;width:140vmax;height:140vmax;transform:translate(-50%,-50%) scale(.4);opacity:0;
+  background:radial-gradient(closest-side,var(--blush-soft),rgba(244,222,218,.4) 45%,transparent 70%)}
+.gate{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.gate-btn{display:grid;justify-items:center;gap:14px;padding:24px}
+.gate-seal svg{width:min(46vw,190px);height:auto;filter:drop-shadow(0 12px 16px rgba(80,40,20,.22));animation:breathe 2.4s ease-in-out infinite}
+.gate-names{font-family:'Great Vibes',cursive;font-size:clamp(34px,8vw,48px);color:var(--primary);line-height:1.1}
+.gate-tap{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent-ink);animation:pulse 1.8s ease-in-out infinite}
+.gate-tap::before{content:'\266A  '}
+@keyframes breathe{50%{transform:scale(1.03)}}
+@keyframes pulse{50%{opacity:.45}}
+
+.film{position:absolute;inset:0;opacity:0;visibility:hidden;background:#EAD2BC}
+.film-bg{position:absolute;inset:0;background:radial-gradient(60% 75% at 50% 38%,#FCEEDB,#F0D9C2 55%,#E4C6AB)}
+.film video{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+@media (max-aspect-ratio: 9/16){.film video{width:100%;height:100%;object-fit:cover;-webkit-mask-image:none;mask-image:none}}
+.film-vignette{position:absolute;inset:0;background:linear-gradient(rgba(255,248,238,.9),rgba(255,248,238,.55) 14%,transparent 26%),radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(255,248,238,.5))}
+.intro-title{position:absolute;left:0;right:0;top:7vh;text-align:center;opacity:0;z-index:1}
+.intro-title p{font-family:'Great Vibes',cursive;font-size:clamp(36px,9vw,64px);color:var(--primary);line-height:1;text-shadow:0 2px 18px rgba(255,248,238,.9)}
+.intro-title span{display:block;margin-top:10px}
+
+.clouds{position:absolute;inset:0;pointer-events:none}
+.cloud{position:absolute;left:50%;top:50%;width:clamp(320px,82vw,860px);opacity:0;will-change:transform,opacity;
+  filter:drop-shadow(0 18px 24px rgba(122,78,29,.14))}
+.fog{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#fff,var(--surface) 75%);opacity:0}
+.skip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:3;
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:12px 16px;min-height:44px;opacity:0;transition:opacity .4s}
+.skip.on{opacity:1}
+
+/* ================= MOCK CONTROLS ================= */
+.mockbar{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;gap:8px;font-size:12px}
+.mockbar button{background:#2b2622;color:#fff;border-radius:99px;padding:8px 12px;opacity:.85}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:70;background:#2b2622;color:#fff;font-size:13px;
+  padding:9px 16px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:.92}
+
+/* ================= SITE ================= */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 18px;
+  background:rgba(255,248,238,.88);backdrop-filter:saturate(1.2);border-bottom:1px solid var(--border);
+  transform:translateY(-110%);transition:transform .25s var(--ease-soft)}
+.nav.show{transform:none}
+.nav .mini-seal svg{width:34px;height:34px}
+.nav ul{display:flex;gap:18px;list-style:none;overflow-x:auto;scrollbar-width:none}
+.nav a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap}
+.music{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;width:48px;height:48px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--accent);display:grid;place-items:center;box-shadow:0 8px 20px rgba(122,78,29,.15)}
+.bars{display:flex;gap:3px;align-items:flex-end;height:16px}
+.bars i{width:3px;background:var(--primary);border-radius:2px;height:5px}
+.music.playing .bars i{animation:eq .9s ease-in-out infinite}
+.music.playing .bars i:nth-child(2){animation-delay:.2s}.music.playing .bars i:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:16px}}
+
+section{padding:96px 20px;position:relative}
+.wrap{max-width:1080px;margin:0 auto}
+.title{text-align:center;margin-bottom:44px}
+.title .script{font-size:clamp(44px,9vw,62px)}
+.title .display{font-size:clamp(24px,4.6vw,30px);margin-top:6px}
+.band{background:var(--alt)}
+
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding-top:60px;
+  background:radial-gradient(110% 70% at 50% 30%,var(--blush-soft),var(--surface) 72%)}
+.hero-logo svg{width:min(84vw,440px);height:auto;overflow:visible}
+.hero-logo .logo-script{fill-opacity:0;stroke:var(--primary);stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1}
+.hero-logo .logo-fork{stroke-dasharray:1;stroke-dashoffset:1}
+.hero-logo .logo-drop{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.hero-logo .logo-ending{opacity:0}
+.kicker{color:var(--accent-ink);margin-top:22px}
+.date{font-size:clamp(24px,5vw,32px);margin-top:6px}
+.place{color:var(--muted);font-size:14px;margin-top:2px}
+.count{display:flex;gap:10px;justify-content:center;margin-top:26px}
+.tile{width:clamp(64px,18vw,88px);padding:12px 0 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:hidden}
+.tile b{display:block;font:500 clamp(28px,7vw,40px)/1 'Cormorant Garamond',serif;color:var(--primary);height:1em}
+.tile b span{display:block}
+.tile small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cue{margin:34px auto 0;width:1px;height:46px;background:linear-gradient(var(--accent),transparent);position:relative}
+.cue::after{content:'';position:absolute;left:-3px;top:0;width:7px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--accent);animation:drip 2.2s var(--ease-silk) infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:0}20%{opacity:1}80%{transform:translateY(38px);opacity:1}100%{transform:translateY(42px);opacity:0}}
+
+.couple{display:grid;gap:34px;justify-items:center}
+@media(min-width:768px){.couple{grid-template-columns:1fr auto 1fr;align-items:center}}
+.person{text-align:center;max-width:340px}
+.arch{width:min(70vw,260px);aspect-ratio:3/4;border-radius:999px 999px 16px 16px;margin:0 auto 18px;overflow:hidden;position:relative;
+  background:linear-gradient(160deg,var(--blush-soft),var(--alt) 60%,var(--border))}
+.arch::after{content:'Photo';position:absolute;inset:0;display:grid;place-items:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.person h3{font-size:clamp(28px,6vw,40px)}
+.person p{color:var(--muted);font-size:14px}
+.divider-seal svg{width:64px;height:64px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.15))}
+
+.timeline{position:relative;max-width:760px;margin:0 auto;padding-left:34px}
+.spine{position:absolute;left:10px;top:0;bottom:0;width:2px;background:var(--accent);transform-origin:top;transform:scaleY(0)}
+.ms{position:relative;margin-bottom:44px}
+.ms::before{content:'';position:absolute;left:-30px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);
+  transform:scale(0);transition:transform .5s cubic-bezier(.34,1.56,.64,1) .2s}
+.ms.in::before{transform:scale(1)}
+.ms .caps{color:var(--accent-ink)}
+.ms h4{font-size:24px}
+.ms p{max-width:46ch}
+@media(min-width:768px){
+  .timeline{padding-left:0}.spine{left:50%}
+  .ms{width:50%;padding-right:44px;text-align:right}.ms:nth-child(odd){margin-left:50%;padding:0 0 0 44px;text-align:left}
+  .ms::before{left:auto;right:-7px}.ms:nth-child(odd)::before{left:-5px;right:auto}
+}
+
+.details{display:grid;gap:22px}
+@media(min-width:768px){.details{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:0 18px 40px rgba(122,78,29,.08)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px;margin:10px 0 22px}
+.week small{font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.week b{font:500 22px/2 'Cormorant Garamond',serif;position:relative}
+.week .day svg{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%)}
+.week .day circle{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--ease-silk) .3s}
+.in .week .day circle{stroke-dashoffset:0}
+.sched{list-style:none}
+.sched li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed var(--border)}
+.sched .caps{color:var(--accent-ink);letter-spacing:.14em}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--primary);color:var(--on-primary);
+  font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(122,78,29,.2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--primary);border:1px solid var(--accent)}
+
+.rsvp{max-width:560px;margin:0 auto}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field textarea{width:100%;border:0;border-bottom:1px solid var(--border);background:transparent;font:inherit;padding:10px 0;min-height:44px;outline:none;transition:border-color .25s}
+.field input:focus,.field textarea:focus{border-color:var(--primary)}
+.chips{display:flex;gap:10px}
+.chip{flex:1;min-height:48px;border:1px solid var(--border);border-radius:99px;transition:background .25s,border-color .25s}
+.chip[aria-checked=true]{background:var(--blush-soft);border-color:var(--primary)}
+.stepper{display:flex;align-items:center;gap:18px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid var(--accent);font-size:20px}
+.stepper output{font:500 28px/1 'Cormorant Garamond',serif;min-width:24px;text-align:center}
+.collapse{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s var(--ease-soft),opacity .3s}
+.collapse>div{overflow:hidden}
+.collapse.closed{grid-template-rows:0fr;opacity:0}
+
+.wishes{columns:1;column-gap:18px;max-width:1000px;margin:0 auto}
+@media(min-width:768px){.wishes{columns:3}}
+.wish{break-inside:avoid;margin-bottom:18px;background:var(--surface);border-left:3px solid var(--accent);border-radius:16px;padding:18px;box-shadow:0 12px 30px rgba(122,78,29,.07)}
+.wish p{font:italic 500 18px/1.5 'Cormorant Garamond',serif}
+.wish span{display:block;margin-top:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+footer{text-align:center;padding:56px 20px 90px;border-top:1px solid var(--border)}
+footer .flogo svg{width:180px;height:auto}
+footer p{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* reveals */
+.rise{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease-soft),transform .7s var(--ease-soft)}
+.rise.in{opacity:1;transform:none}
+.uncover{clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--ease-soft)}
+.uncover.in,.in .uncover{clip-path:inset(0)}
+.title .script{display:inline-block;letter-spacing:.08em;opacity:0;transition:letter-spacing .9s var(--ease-soft),opacity .9s}
+.title.in .script{letter-spacing:0;opacity:1}
+
+@media (prefers-reduced-motion: reduce){
+  .rise{transform:none}.uncover{clip-path:none}
+  .gate-seal svg,.gate-tap,.cue::after{animation:none}
+}
+</style>
+</head>
+<body class="locked">
+<noscript><p style="position:fixed;top:0;left:0;right:0;z-index:99;background:#7A4E1D;color:#fff;padding:12px;text-align:center;font:14px sans-serif">This preview needs JavaScript. Open the link in Chrome or Safari, not in a file or chat preview.</p></noscript>
+
+<!-- ============ INTRO ============ -->
+<div class="intro" id="intro" aria-live="polite">
+  <div class="glow" id="glow"></div>
+  <div class="gate" id="gate">
+    <button class="gate-btn" id="openBtn" aria-label="Open the invitation">
+      <div class="gate-seal" id="gateSeal"><!--SEAL--></div>
+      <p class="gate-names">Madhusanka &amp; Madhumadhavi</p>
+      <p class="gate-tap">Tap to begin</p>
+    </button>
+  </div>
+  <div class="intro-title" id="introTitle"><p>Two hearts, one dance</p><span class="caps" style="color:var(--accent-ink)">Our wedding invitation</span></div>
+  <div class="film" id="stage" aria-hidden="true">
+    <div class="film-bg"></div>
+    <video id="film" src="mock-assets/ballet-pirouette.mp4" poster="mock-assets/ballet-poster.jpg" muted playsinline preload="auto"></video>
+    <div class="film-vignette"></div>
+  </div>
+  <div class="clouds" id="clouds">
+    <img class="cloud" src="mock-assets/cloud-1.png" alt=""><img class="cloud" src="mock-assets/cloud-2.png" alt="">
+    <img class="cloud" src="mock-assets/cloud-3.png" alt=""><img class="cloud" src="mock-assets/cloud-1.png" alt="">
+    <img class="cloud" src="mock-assets/cloud-2.png" alt=""><img class="cloud" src="mock-assets/cloud-3.png" alt="">
+    <img class="cloud" src="mock-assets/cloud-1.png" alt=""><img class="cloud" src="mock-assets/cloud-2.png" alt="">
+    <img class="cloud" src="mock-assets/cloud-3.png" alt=""><img class="cloud" src="mock-assets/cloud-1.png" alt="">
+    <img class="cloud" src="mock-assets/cloud-2.png" alt="">
+    <div class="fog" id="fog"></div>
+  </div>
+  <button class="skip" id="skip">Skip intro</button>
+</div>
+
+<div class="mockbar"><button id="replay">&#8635; Replay intro</button><button id="slow">Slow-mo: off</button></div>
+<div class="toast" id="toast"></div>
+
+<!-- ============ SITE ============ -->
+<nav class="nav" id="nav">
+  <span class="mini-seal"><!--SEAL--></span>
+  <ul><li><a href="#couple">Couple</a></li><li><a href="#story">Story</a></li><li><a href="#details">Details</a></li><li><a href="#rsvp">RSVP</a></li><li><a href="#wishes">Wishes</a></li></ul>
+</nav>
+<button class="music" id="music" aria-label="Background music" aria-pressed="false"><span class="bars"><i></i><i></i><i></i></span></button>
+
+<main>
+  <section class="hero" id="top">
+    <div>
+      <div class="hero-logo" id="heroLogo"><!--LOGO--></div>
+      <p class="caps kicker hero-rise rise">are getting married</p>
+      <p class="display date hero-rise rise">Date to be announced</p>
+      <p class="place hero-rise rise">Venue · Sri Lanka</p>
+      <div class="count hero-rise rise" id="count">
+        <div class="tile"><b><span>00</span></b><small>Days</small></div>
+        <div class="tile"><b><span>00</span></b><small>Hours</small></div>
+        <div class="tile"><b><span>00</span></b><small>Mins</small></div>
+        <div class="tile"><b><span>00</span></b><small>Secs</small></div>
+      </div>
+      <div class="cue hero-rise rise"></div>
+    </div>
+  </section>
+
+  <section id="couple">
+    <div class="wrap">
+      <div class="title reveal"><p class="script">The Couple</p><p class="display">Two names, one beginning</p></div>
+      <div class="couple">
+        <div class="person rise reveal"><div class="arch uncover"></div><h3 class="display">Madhusanka</h3><p>Beloved son of Mr. &amp; Mrs. …</p></div>
+        <div class="divider-seal rise reveal"><!--SEAL--></div>
+        <div class="person rise reveal"><div class="arch uncover"></div><h3 class="display">Madhumadhavi</h3><p>Beloved daughter of Mr. &amp; Mrs. …</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story" class="band">
+    <div class="wrap">
+      <div class="title reveal"><p class="script">Our Story</p><p class="display">Sweeter with every chapter</p></div>
+      <div class="timeline" id="timeline">
+        <div class="spine" id="spine"></div>
+        <div class="ms rise reveal"><p class="caps">20XX</p><h4 class="display">How we met</h4><p>Placeholder: a few lines about the day your story began.</p></div>
+        <div class="ms rise reveal"><p class="caps">20XX</p><h4 class="display">The first "Madhu" joke</h4><p>Placeholder: when you realised you share the same beginning.</p></div>
+        <div class="ms rise reveal"><p class="caps">20XX</p><h4 class="display">The proposal</h4><p>Placeholder: where, how, and who cried first.</p></div>
+        <div class="ms rise reveal"><p class="caps">2027</p><h4 class="display">Forever begins</h4><p>And now we'd love you to be there.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="details">
+    <div class="wrap">
+      <div class="title reveal"><p class="script">Wedding Details</p><p class="display">Save the day</p></div>
+      <div class="details">
+        <div class="card rise reveal">
+          <p class="caps" style="color:var(--accent-ink)">The week</p>
+          <div class="week">
+            <small>Mon</small><small>Tue</small><small>Wed</small><small>Thu</small><small>Fri</small><small>Sat</small><small>Sun</small>
+            <b>8</b><b>9</b><b>10</b><b>11</b><b>12</b><b class="day">13<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" pathLength="1"/></svg></b><b>14</b>
+          </div>
+          <ul class="sched">
+            <li><span class="caps">9.30 AM</span><span>Arrival &amp; welcome</span></li>
+            <li><span class="caps">10.15 AM</span><span>Poruwa ceremony</span></li>
+            <li><span class="caps">12.30 PM</span><span>Lunch</span></li>
+            <li><span class="caps">4.30 PM</span><span>Going-away</span></li>
+          </ul>
+        </div>
+        <div class="card rise reveal">
+          <p class="caps" style="color:var(--accent-ink)">The venue</p>
+          <h3 class="display" style="font-size:28px;margin-top:8px">Venue name</h3>
+          <p style="color:var(--muted)">Address line, City</p>
+          <div class="arch uncover" style="width:100%;aspect-ratio:16/9;border-radius:12px;margin:18px 0 0"></div>
+          <div class="btns"><a class="btn" href="#details">Open in Maps</a><a class="btn ghost" href="#details">Add to calendar</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp" class="band">
+    <div class="wrap">
+      <div class="title reveal"><p class="script">RSVP</p><p class="display">Kindly reply by (date)</p></div>
+      <form class="card rsvp rise reveal" onsubmit="event.preventDefault()">
+        <div class="field"><label for="n">Full name</label><input id="n" autocomplete="name"></div>
+        <div class="field"><label for="p">Phone</label><input id="p" inputmode="tel" autocomplete="tel"></div>
+        <div class="field"><label>Will you attend?</label>
+          <div class="chips" role="radiogroup" id="attend"><button type="button" class="chip" role="radio" aria-checked="true">Joyfully yes</button><button type="button" class="chip" role="radio" aria-checked="false">Sadly no</button></div></div>
+        <div class="collapse" id="guestsWrap"><div><div class="field"><label>Number of guests</label>
+          <div class="stepper"><button type="button" id="minus" aria-label="Fewer guests">&minus;</button><output id="guests">1</output><button type="button" id="plus" aria-label="More guests">+</button></div></div></div></div>
+        <div class="field"><label>Guest of</label>
+          <div class="chips" role="radiogroup" id="side"><button type="button" class="chip" role="radio" aria-checked="false">Bride</button><button type="button" class="chip" role="radio" aria-checked="false">Groom</button></div></div>
+        <div class="field"><label for="w">A wish for us (optional)</label><textarea id="w" rows="3" maxlength="500"></textarea></div>
+        <button class="btn" style="width:100%">Send RSVP</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="wishes">
+    <div class="wrap">
+      <div class="title reveal"><p class="script">Wishes</p><p class="display">Love from our people</p></div>
+      <div class="wishes">
+        <div class="wish rise reveal"><p>"Wishing you a lifetime of love, laughter and honey-sweet days together!"</p><span>Nimal &amp; family</span></div>
+        <div class="wish rise reveal"><p>"Two Madhus, one heart. Congratulations!"</p><span>Kasun</span></div>
+        <div class="wish rise reveal"><p>"May your home always be full of joy. Can't wait to dance with you both!"</p><span>Dilini &amp; Ruwan</span></div>
+        <div class="wish rise reveal"><p>"So happy for you two. See you at the Poruwa!"</p><span>Office gang</span></div>
+        <div class="wish rise reveal"><p>"Best wishes from all of us in Kandy."</p><span>Aunty Mala</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="flogo"><!--LOGO--></div>
+  <p>© 2026 Madhusanka &amp; Madhumadhavi</p>
+  <p>Designed and developed by Madhusanka Nipunajith</p>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let speed = new URLSearchParams(location.search).has('slow') ? 2.5 : 1;
+  const T = (ms) => ms * speed;
+  const wait = (ms) => new Promise((r) => setTimeout(r, T(ms)));
+  const running = [];
+  const anim = (el, kf, o = {}) => {
+    const a = el.animate(kf, { fill: 'forwards', easing: 'cubic-bezier(.22,1,.36,1)', ...o, duration: T(o.duration ?? 700), delay: T(o.delay ?? 0) });
+    running.push(a);
+    return a.finished.catch(() => {});
+  };
+  const toast = (msg) => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); };
+
+  // ---------- mock controls ----------
+  $('#replay').onclick = () => { location.search = speed > 1 ? '?slow' : ''; };
+  $('#slow').textContent = 'Slow-mo: ' + (speed > 1 ? 'on' : 'off');
+  $('#slow').onclick = () => { location.search = speed > 1 ? '' : '?slow'; };
+
+  // ---------- intro ----------
+  const intro = $('#intro');
+  let done = false;
+
+  const film = $('#film');
+  // clouds start this many seconds before the clip ends (during the embrace)
+  const CLOUDS_BEFORE_END = 1.4;
+
+  async function playIntro() {
+    $('#gate').style.pointerEvents = 'none';
+    // play() must be called inside the tap for iOS; the clip is muted so it is always allowed
+    film.playbackRate = 1 / speed;
+    const started = film.play().then(() => true).catch(() => false);
+    // music would start here (fade 0 -> 0.6 over 2s)
+    $('#music').classList.add('playing'); $('#music').setAttribute('aria-pressed', 'true');
+    toast('♪ Music starts here (no track in the mock)');
+    if (reduced) return finish(true);
+    $('#skip').classList.add('on');
+
+    // 1. gate seal press + lift
+    await anim($('#gateSeal'), [{ transform: 'scale(1)' }, { transform: 'scale(.92)' }], { duration: 140 });
+    anim($('#gateSeal'), [{ transform: 'scale(.92)', opacity: 1 }, { transform: 'scale(1.25)', opacity: 0 }], { duration: 380 });
+    anim($('.gate-names'), [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-10px)' }], { duration: 380 });
+    await anim($('.gate-tap'), [{ opacity: 1 }, { opacity: 0 }], { duration: 300 });
+    if (done) return;
+
+    // 2. the film fades up from the cream page
+    $('#stage').style.visibility = 'visible';
+    anim($('#stage'), [{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-out' });
+    anim($('#introTitle'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 400 });
+    if (!(await started)) { await wait(600); return clouds(); }
+
+    // 3. title steps aside once the pirouette begins
+    anim($('#introTitle'), [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 800, delay: 2600 });
+
+    // 4. clouds roll in during the embrace, then part to reveal the site
+    await new Promise((resolve) => {
+      const check = () => {
+        if (done) return resolve();
+        if (film.ended || film.duration - film.currentTime <= CLOUDS_BEFORE_END) return resolve();
+        requestAnimationFrame(check);
+      };
+      check();
+    });
+    if (done) return;
+    clouds();
+  }
+
+  // start, middle (covering), end (parted) positions in vw / vh and scale
+  const CLOUDS = [
+    [[-90, -60, 0.8], [-26, -38, 1.25], [-120, -70, 1.6]],
+    [[90, -55, 0.8], [28, -30, 1.25], [125, -60, 1.6]],
+    [[-100, -10, 0.8], [-30, -12, 1.3], [-135, -15, 1.7]],
+    [[100, 0, 0.8], [30, -4, 1.3], [135, 0, 1.7]],
+    [[-95, 35, 0.8], [-26, 14, 1.3], [-130, 30, 1.7]],
+    [[95, 40, 0.8], [28, 20, 1.3], [130, 40, 1.7]],
+    [[-70, 85, 0.8], [-22, 40, 1.25], [-110, 90, 1.6]],
+    [[70, 85, 0.8], [24, 44, 1.25], [110, 95, 1.6]],
+    [[0, -95, 0.8], [0, -44, 1.3], [0, -110, 1.6]],
+    [[0, 100, 0.9], [0, 28, 1.35], [0, 110, 1.8]],
+    [[0, 30, 0.4], [0, -6, 1.4], [0, -30, 2.1]],
+  ];
+  const tf = ([x, y, s]) => `translate(calc(-50% + ${x}vw), calc(-54% + ${y}vh)) scale(${s})`;
+
+  async function clouds() {
+    const els = $$('.cloud');
+    $('#skip').classList.remove('on');
+    els.forEach((c, i) => anim(c, [{ transform: tf(CLOUDS[i][0]), opacity: 0 }, { transform: tf(CLOUDS[i][1]), opacity: 1 }], { duration: 1200, delay: i * 40, easing: 'cubic-bezier(.22,1,.36,1)' }));
+    anim($('#stage'), [{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(6px)' }], { duration: 900, delay: 700 });
+    anim($('#introTitle'), [{ opacity: 1 }, { opacity: 0 }], { duration: 600, delay: 300 });
+    await anim($('#fog'), [{ opacity: 0 }, { opacity: 0.12, offset: 0.7 }, { opacity: 1 }], { duration: 1400, delay: 300 });
+    intro.style.background = 'transparent';
+    $('#glow').style.display = 'none';
+    $('#gate').style.display = 'none';
+    $('#stage').style.display = 'none';
+    // part
+    els.forEach((c, i) => anim(c, [{ transform: tf(CLOUDS[i][1]), opacity: 1 }, { transform: tf(CLOUDS[i][2]), opacity: 0 }], { duration: 1500, easing: 'cubic-bezier(.65,0,.35,1)' }));
+    anim($('#fog'), [{ opacity: 1 }, { opacity: 0 }], { duration: 1100, easing: 'ease-in' });
+    setTimeout(drawLogo, T(450));
+    await wait(1500);
+    finish(false);
+  }
+
+  function finish(fast) {
+    if (done && !fast) { intro.remove(); return; }
+    done = true;
+    film.pause();
+    running.forEach((a) => { try { a.cancel(); } catch {} });
+    document.body.classList.remove('locked');
+    if (fast) {
+      intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).finished.then(() => intro.remove());
+      drawLogo();
+    } else intro.remove();
+  }
+
+  $('#openBtn').addEventListener('click', playIntro);
+  $('#skip').addEventListener('click', () => finish(true));
+
+  // ---------- self-drawing logo ----------
+  let drawn = false;
+  function drawLogo() {
+    if (drawn) return; drawn = true;
+    const svg = $('#heroLogo svg');
+    const script = $('.logo-script', svg), fork = $('.logo-fork', svg), drop = $('.logo-drop', svg);
+    const [groom, bride] = $$('.logo-ending', svg);
+    script.setAttribute('pathLength', '1'); fork.setAttribute('pathLength', '1');
+    const hero = $$('.hero-rise');
+    if (reduced) {
+      [script, fork, drop, groom, bride].forEach((e) => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, fill: 'forwards' }));
+      script.style.cssText = 'fill-opacity:1;stroke-opacity:0;stroke-dashoffset:0'; fork.style.strokeDashoffset = 0;
+      hero.forEach((e) => e.classList.add('in'));
+      return;
+    }
+    const a = (el, kf, o) => el.animate(kf, { fill: 'forwards', ...o });
+    a(script, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 2200, easing: 'cubic-bezier(.65,0,.35,1)' });
+    a(script, [{ fillOpacity: 0, strokeOpacity: 1 }, { fillOpacity: 1, strokeOpacity: 0 }], { duration: 700, delay: 1600, easing: 'ease-out' });
+    a(fork, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 500, delay: 1900, easing: 'ease-out' });
+    a(drop, [
+      { opacity: 0, transform: 'translateY(-14px) scale(1)' },
+      { opacity: 1, transform: 'translateY(0) scale(1.05,.82)', offset: 0.55 },
+      { opacity: 1, transform: 'translateY(-3px) scale(.97,1.05)', offset: 0.75 },
+      { opacity: 1, transform: 'translateY(0) scale(1)' },
+    ], { duration: 650, delay: 2300, easing: 'ease-in' });
+    a(groom, [{ opacity: 0, transform: 'translateX(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 2500, easing: 'cubic-bezier(.22,1,.36,1)' });
+    a(bride, [{ opacity: 0, transform: 'translateX(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 2620, easing: 'cubic-bezier(.22,1,.36,1)' });
+    hero.forEach((e, i) => setTimeout(() => e.classList.add('in'), 2800 + i * 80));
+  }
+
+  // ---------- site behaviours ----------
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+  $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+
+  const spine = $('#spine'), tl = $('#timeline');
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const r = tl.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / r.height));
+    spine.style.transform = `scaleY(${p})`;
+    const nav = $('#nav'), y = scrollY;
+    nav.classList.toggle('show', y > innerHeight * 0.8 && y < lastY + 4);
+    lastY = y;
+  }, { passive: true });
+
+  // countdown to a placeholder date (13 Feb 2027, 9.30 AM Sri Lanka time)
+  const target = new Date('2027-02-13T09:30:00+05:30').getTime();
+  const spans = $$('#count .tile b span');
+  const prev = [];
+  const tick = () => {
+    let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    const v = [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60].map((n) => String(n).padStart(2, '0'));
+    v.forEach((val, i) => {
+      if (prev[i] === val) return;
+      const sp = spans[i];
+      if (prev[i] !== undefined && !reduced) sp.animate([{ transform: 'translateY(100%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 400, easing: 'cubic-bezier(.22,1,.36,1)' });
+      sp.textContent = val; prev[i] = val;
+    });
+  };
+  tick(); setInterval(tick, 1000);
+
+  // RSVP chips + stepper
+  const radio = (group, onPick) => $$('.chip', group).forEach((c, i) => c.onclick = () => {
+    $$('.chip', group).forEach((x) => x.setAttribute('aria-checked', String(x === c))); onPick?.(i);
+  });
+  radio($('#attend'), (i) => $('#guestsWrap').classList.toggle('closed', i === 1));
+  radio($('#side'));
+  let g = 1;
+  $('#plus').onclick = () => { g = Math.min(10, g + 1); $('#guests').textContent = g; };
+  $('#minus').onclick = () => { g = Math.max(1, g - 1); $('#guests').textContent = g; };
+
+  $('#music').onclick = function () {
+    const on = !this.classList.contains('playing');
+    this.classList.toggle('playing', on); this.setAttribute('aria-pressed', String(on));
+  };
+})();
+</script>
+</body>
+</html>
