@@ -93,6 +93,8 @@ context:
 - `scripts/db-migrate.mjs` also lists `admin_attempts` in its final table check. Migration applied to Neon; rerun was a no-op.
 - The admin header has a "Sign out" button (clears the tab session). A 401 on a toggle rolls back and returns to the password screen with "Wrong password".
 
+- Production smoke test (2026-12-17, `3f88fe0` on https://my-wedding-brown-delta.vercel.app): `/admin` and `/admin/` serve the app; new wish hidden until approved; admin list 401 without password, 200 with it, totals returned; approve 200 and wish visible with keys `name`, `wish` only; stale text 409; hide 200 and wish gone; `updated_at` unchanged; unknown id 404; 5 wrong passwords then the right one 429. Test row and recent attempt counters deleted; two pre-existing RSVPs left untouched.
+
 ## Plan Change Log
 
 ## Review Triage Log
