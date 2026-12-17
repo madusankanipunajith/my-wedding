@@ -97,6 +97,8 @@ context:
 - A thank-you view has a "Change my reply" button that returns to the form with values kept.
 - `npx vercel dev` fails on this Windows machine (EPERM creating symlinks in the Vercel CLI builder cache; needs Developer Mode or admin). The function was verified instead by calling the exported `POST` with real `Request`s against Neon, then deleting the test rows.
 
+- Production smoke test (2026-12-17, `cd562a1` on https://my-wedding-brown-delta.vercel.app): page 200; new 201; same phone in another format 200 with one row, `created_at` kept; bad phone 400 naming `phone`; honeypot 201 with no row; two simultaneous submits for one phone left one row; 6th request from one IP 429 with no row. Test rows and attempts deleted afterwards. The `.js` import extensions in `api/` work in Vercel's runtime.
+
 ## Plan Change Log
 
 ## Review Triage Log
