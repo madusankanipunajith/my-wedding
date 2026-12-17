@@ -1,5 +1,6 @@
 import { MotionConfig } from 'motion/react'
 import { RsvpSection } from './components/rsvp/RsvpSection'
+import { WishesSection } from './components/wishes/WishesSection'
 
 /**
  * Fixed section slots. Each later story fills its own slot and leaves the rest alone:
@@ -15,7 +16,7 @@ export default function App() {
         <section id="details" />
         <section id="gallery" />
         <RsvpSection />
-        <section id="wishes" />
+        <WishesSection />
       </main>
       <footer id="footer" />
     </MotionConfig>

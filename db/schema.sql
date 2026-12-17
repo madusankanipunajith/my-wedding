@@ -21,3 +21,11 @@ CREATE TABLE IF NOT EXISTS rsvp_attempts (
 );
 
 CREATE INDEX IF NOT EXISTS rsvp_attempts_ip_at_idx ON rsvp_attempts (ip, at);
+
+-- Wrong admin passwords only, counted apart from RSVP submissions.
+CREATE TABLE IF NOT EXISTS admin_attempts (
+  ip text        NOT NULL,
+  at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS admin_attempts_ip_at_idx ON admin_attempts (ip, at);

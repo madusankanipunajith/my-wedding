@@ -28,6 +28,6 @@ for (const statement of statements) {
 
 const tables = await sql.query(
   `SELECT table_name FROM information_schema.tables
-   WHERE table_schema = 'public' AND table_name IN ('rsvps', 'rsvp_attempts') ORDER BY table_name`,
+   WHERE table_schema = 'public' AND table_name IN ('rsvps', 'rsvp_attempts', 'admin_attempts') ORDER BY table_name`,
 )
 console.log(`tables: ${tables.map((t) => t.table_name).join(', ')}`)

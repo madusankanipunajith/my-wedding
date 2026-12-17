@@ -8,5 +8,7 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.ts', 'api/**/*.test.ts'],
     environment: 'node',
+    // Each API test boots a fresh in-memory Postgres; parallel files can push that past the 10 s default.
+    hookTimeout: 30_000,
   },
 })

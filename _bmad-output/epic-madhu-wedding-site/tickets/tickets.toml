@@ -73,3 +73,4 @@ after = [3]
 hitl = false
 risk = "medium"
 refine = true
+notes = ["Decision (2026-12-17): no link to /admin anywhere on the public site, footer included; the couple bookmarks the URL."]
