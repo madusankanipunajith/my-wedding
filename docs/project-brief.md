@@ -82,8 +82,8 @@ Multi-language (Sinhala/Tamil), per-guest personalised links, email/SMS confirma
 - `PATCH /api/admin/wishes/:id` — approve / hide (admin)
 
 **Database access and environment variables**
-- **Provisioning:** Vercel dashboard → project → *Storage* → *Create Database* → Neon (free plan) → connect to the project. Vercel then adds the connection variables (including `DATABASE_URL`) to Production, Preview and Development automatically.
-- **Credential:** the connection string *is* the credential (it contains the database user and password); there is no separate access token. It is read only by the `/api` functions via `process.env.DATABASE_URL`.
+- **Provisioning (done):** Neon database `neon-cinereous-feather` is connected to the Vercel project `my-wedding` with the prefix `STORAGE_`, in Production, Preview and Development. The variable to use is **`STORAGE_DATABASE_URL`** (pooled; use it with `@neondatabase/serverless`). `STORAGE_DATABASE_URL_UNPOOLED` exists for migrations. Ignore the other `STORAGE_*` variables (Neon Auth, Data API, AI gateway); this project does not use them.
+- **Credential:** the connection string *is* the credential (it contains the database user and password); there is no separate access token. It is read only by the `/api` functions via `process.env.STORAGE_DATABASE_URL`.
 - **Never expose it to the browser:** no `VITE_` prefix on secrets (Vite ships every `VITE_*` variable to the client bundle), and never import it in `src/`.
 - **Added manually** (Vercel → Settings → Environment Variables): `ADMIN_PASSWORD`.
 - **Local development:** `npx vercel link`, then `npx vercel env pull .env.local` (gitignored via `*.local`), and run `npx vercel dev` so the `/api` functions run locally (plain `vite` serves only the frontend).

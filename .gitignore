@@ -13,8 +13,7 @@ dist-ssr
 *.local
 
 # Secrets and Vercel link
-.env
-.env*.local
+.env*
 .vercel
 
 # Design iteration screenshots
@@ -30,3 +29,5 @@ docs/design/.working
 *.njsproj
 *.sln
 *.sw?
+
+.env*
