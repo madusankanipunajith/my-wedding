@@ -40,7 +40,7 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 
 - **REQ-01 — Intro gate:** WHEN a guest opens the site, the site shall show a full-screen gate that waits for a tap, Enter, or Space.
 - **REQ-02 — Tap starts the show:** WHEN the guest activates the gate, the site shall start the music and the opening film within that same activation.
-- **REQ-03 — Repeat visit:** WHEN a guest who already watched the film activates the gate, the site shall skip the film and play the cloud reveal.
+- **REQ-03 — Every visit:** WHEN any guest activates the gate, the site shall play the film, whether or not they visited before.
 - **REQ-04 — Skip intro:** WHEN the guest selects "Skip intro", the site shall fade out the intro and reveal the hero.
 - **REQ-05 — Film failure:** IF the film fails to play, THEN the site shall go straight to the cloud reveal.
 - **REQ-06 — Music failure:** IF the music fails to start, THEN the site shall continue the intro and hide the music button.
@@ -147,5 +147,7 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 - Decision (2026-12-17): The Open Graph image is the wide hero photo (`hero-wide`).
 - Decision (2026-12-17): On phones the wishes wall is a guest-swiped row with snap points, never auto-moving; desktop keeps masonry with "Show more" after six (REQ-29 reworded).
 - Decision (2026-12-18): The phone wishes row now also auto-advances every 5 s with WCAG 2.2.2 safeguards, a pause/play button, an active-card highlight and progress dots (`docs/DESIGN.md` → Wishes slider, brief §2 row 8). This reverses the earlier "never auto-moving" choice; story 2 is built, so the change ships as follow-up story 6 (REQ-47–REQ-50). DESIGN.md row 7 now matches the swipe row, resolving the earlier source conflict.
+- Decision (2026-12-18): The ballet film plays on every visit, so guests can watch it again; "Skip intro" is always available. REQ-03 reworded from "returning guests skip the film".
+- Source conflict: `docs/DESIGN.md` ("Repeat visits") and the brief (§2 row 1, "repeat visits skip the film") still say returning guests skip the film; the decision above supersedes them until the owner updates both.
 - Decision (2026-12-18): Slider controls keep INV-5's 48 px over DESIGN.md's 44 px; the travelling light and progress fill are a named exception to the one-continuous-animation rule (owner to note it in DESIGN.md).
 - Decision (2026-12-17): The intro and hero are split into two stories so each fits one sitting; the gallery stays inside the full-invitation story (validator suggestion to split it declined, since it is optional content).
