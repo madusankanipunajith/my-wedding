@@ -30,6 +30,22 @@ risk = "medium"
 refine = true
 
 [[entry]]
+id = 6
+type = "story"
+title = "On phones the wishes row glides on by itself, pausable, with the active wish highlighted"
+description = "Story 2's phone wishes row now auto-advances every 5 seconds, looping, and stops while touched, focused, off screen, paused or under reduced motion. The active card glows with a travelling gold edge, and progress dots below show and jump to each wish."
+verify = "On a 360px phone with 4 approved wishes, the row advances every 5 s and loops; touching it, pausing it or scrolling it away stops the advance; the active card is highlighted; tapping a dot jumps to that wish; reduced motion never advances and hides the pause button."
+covers = ["REQ-47", "REQ-48", "REQ-49", "REQ-50"]
+invariants = ["INV-3", "INV-4", "INV-5"]
+context = ["docs/DESIGN.md", "docs/design/intro-mock.html", "docs/project-brief.md"]
+references = ["design — docs/DESIGN.md#wishes-slider-phones--768px", "design — docs/DESIGN.md#layout--spacing", "design — docs/DESIGN.md#components", "design — docs/design/intro-mock.html", "brief — docs/project-brief.md#2-scope"]
+after = [2]
+hitl = false
+risk = "low"
+refine = true
+notes = ["Supersedes story 2's \"Never automatic\" clause for phones; desktop masonry stays unchanged."]
+
+[[entry]]
 id = 3
 type = "story"
 title = "Guests open on the couple's photo, their names writing in, and a live countdown"

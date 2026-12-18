@@ -84,6 +84,10 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 - **REQ-44 — Changed wish re-hidden:** WHEN a resubmitted RSVP changes its wish, the system shall hide that wish until the couple approves it again.
 - **REQ-45 — Faces stay clear:** The hero shall keep all text off the couple's faces at every screen width.
 - **REQ-46 — Wedding-day heart:** The calendar-week strip shall mark the wedding day with a beating heart.
+- **REQ-47 — Wishes auto-advance:** WHILE nothing holds the phone wishes row, the row shall advance one card every 5 seconds, looping to the first.
+- **REQ-48 — Wishes pause:** The phone wishes row shall offer a pause/play button that stops auto-advance until pressed again.
+- **REQ-49 — Active wish:** The phone wishes row shall highlight the card at its start edge as the active wish.
+- **REQ-50 — Wish dots:** The phone wishes row shall show one dot per wish that marks the active wish and jumps to its wish.
 
 ## Story Coverage Matrix
 
@@ -93,6 +97,7 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 | **S2** | The couple signs in on `/admin`, reads the headcount, approves wishes, and guests see them on the wall | REQ-28, REQ-29, REQ-30, REQ-31, REQ-32, REQ-33, REQ-34, REQ-35, REQ-36 | INV-1, INV-4, INV-5 | — |
 | **S3** | The couple's photo and written-in names open the hero above a live countdown in Sri Lanka time | REQ-09, REQ-10, REQ-11, REQ-45 | INV-3, INV-4, INV-5 | — |
 | **S4** | A guest taps the gate, music and the ballet film play, and the clouds hand over to the hero reveal | REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-08, REQ-40 | INV-2, INV-3, INV-4, INV-5 | — |
+| **S6** | On phones the wishes row glides on by itself, pausable, with the active wish highlighted and progress dots | REQ-47, REQ-48, REQ-49, REQ-50 | INV-3, INV-4, INV-5 | — |
 | **S5** | A guest scrolls the full invitation, adds the wedding to a calendar, and shares a polished link | REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-38, REQ-39, REQ-41, REQ-42, REQ-46 | INV-3, INV-4, INV-5 | — |
 
 ## Done when
@@ -141,5 +146,5 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 - Decision (2026-12-17): The calendar heart is the one allowed exception to DESIGN.md's "no hearts" rule; the owner will reword that rule.
 - Decision (2026-12-17): The Open Graph image is the wide hero photo (`hero-wide`).
 - Decision (2026-12-17): On phones the wishes wall is a guest-swiped row with snap points, never auto-moving; desktop keeps masonry with "Show more" after six (REQ-29 reworded).
-- Source conflict: `docs/DESIGN.md` layout row 7 still says phones show stacked wish cards with "Show more" after six; the owner's decision above supersedes it until DESIGN.md is updated.
+- Decision (2026-12-18): The phone wishes row now also auto-advances every 5 s with WCAG 2.2.2 safeguards, a pause/play button, an active-card highlight and progress dots (`docs/DESIGN.md` → Wishes slider, brief §2 row 8). This reverses the earlier "never auto-moving" choice; story 2 is built, so the change ships as follow-up story 6 (REQ-47–REQ-50). DESIGN.md row 7 now matches the swipe row, resolving the earlier source conflict.
 - Decision (2026-12-17): The intro and hero are split into two stories so each fits one sitting; the gallery stays inside the full-invitation story (validator suggestion to split it declined, since it is optional content).

@@ -186,7 +186,7 @@ Mobile-first at 360–430px, single column, `margin-mobile` gutters, `section-ga
 | 4 | **Wedding details** | Calendar-week strip with the wedding day inside a glowing, beating heart → schedule timeline (time in `accent-ink`, event in `ink`) → venue card with "Open in Google Maps" + "Add to calendar" buttons → dress code line. | Calendar + schedule left, venue card with an embedded static map image right. |
 | 5 | **Gallery** *(optional)* | Two-column grid, alternating tall and square tiles; tap opens a full-screen swipeable lightbox. | Three columns. |
 | 6 | **RSVP** | Card on `surface-alt`. Deadline in the kicker. Fields: name, phone, attending (two large toggle chips), guest count (− / + stepper, shown only when attending), side (two chips), wish (textarea, 500-char counter). Full-width primary button. | Card max 560px, centred. |
-| 7 | **Wishes wall** | Stacked wish cards, newest first, "Show more" after six. | Masonry, two or three columns. |
+| 7 | **Wishes wall** | One horizontal swipe row, newest first: native CSS scroll-snap (`snap-x snap-mandatory`), each card 85% wide so the next one peeks in, settling with one card at the start edge. The row is a focusable region (`aria-label` "Wishes from our guests, swipe or use the arrow keys to see more"); Left/Right arrows move one card (instant under reduced motion). It also **auto-advances every 5s** (looping to the first card) with the safeguards in Motion → Wishes slider. Below the row: one dot per wish plus a 44px pause/play button. The whole row rises in once (standard reveal). | From 768px: masonry, two columns (three from `lg`), six wishes, then "Show more" adds six and hides when all are shown; cards stagger in and lift on hover. |
 | 8 | **Footer** | Wax seal (76px, soft drop shadow), quick links, "© 2026 Madhusanka & Madhumadhavi", "Designed and developed by Madhusanka Nipunajith" in `ink-muted`. | Same, single row for links. |
 | — | **Persistent** | Music button bottom-right (48px, safe-area aware). Nav: hidden at top; after the hero a slim bar slides in with the seal monogram + section links in a horizontal scroll. | Nav links fully visible. |
 | — | **/admin** | Plain and functional with the same tokens: password field → totals (families attending, total guests, bride side, groom side) → RSVP table → wishes list with Approve / Hide toggles → "Export CSV". No decorative motion. | Table full width. |
@@ -239,6 +239,14 @@ The page content is already rendered behind the overlay, so nothing waits on the
 - **Parallax** (desktop only): hero glow and ornaments move at 0.15× scroll speed.
 - **Countdown:** each digit change rolls vertically (old digit up and out, new digit up and in, 400ms).
 
+### Wishes slider (phones, < 768px)
+Reference: the wishes section of `docs/design/intro-mock.html`.
+- **Auto-advance:** after a card has been at the start edge for 5s, the row smooth-scrolls to the next one; after the last it returns to the first. The countdown restarts whenever a card settles, whether it arrived by timer, swipe, dot or key.
+- **Safeguards (WCAG 2.2.2):** the countdown stops while a finger, pointer or keyboard focus is on the row and restarts when it leaves; it runs only while at least half the row is on screen and the tab is visible; a pause/play button (`aria-pressed`, label "Pause the wishes slideshow" / "Play the wishes slideshow") stops it until pressed again; under reduced motion it never auto-advances and the button is hidden.
+- **Active card highlight:** the card at the start edge is the active one: full opacity, scale 1, a soft gold ring and blush glow (`0 0 0 1px` accent at 35% + `0 14px 34px` blush at 28%), and a light that travels around its edge: a 2px conic-gradient border (transparent → accent → blush → transparent) rotating once every 3.2s, masked to the border, with a faint gold `drop-shadow`. Inactive cards sit at opacity 0.62 and scale 0.96; all three properties transition over 500ms `ease-out-soft`. Reduced motion: a static gold-to-blush border, no rotation.
+- **Dots:** 9px outlined circles (accent border), each inside a 44px-tall tap target that jumps to its wish. Wishes already passed are filled at 35% accent. The current dot widens to a 28px pill whose gold fill grows left to right over the 5s countdown (paused while the slider is held or paused; full and still when auto-advance is off). `role="tablist"`, each dot `role="tab"` with "Wish n of N" and `aria-selected`.
+- Desktop (≥ 768px) is unchanged: masonry with "Show more", no auto-advance, no dots.
+
 ### Interaction states
 - **Buttons:** hover lifts by 2px plus shadow (desktop); press scales to 0.97.
 - **Inputs:** a focus underline grows from the centre (scaleX 0 → 1, 250ms).
@@ -255,7 +263,7 @@ The tap goes straight to a 400ms crossfade into the site (no film, no clouds); t
 ## Components
 
 - **Countdown tile** — `countdown-tile` tokens; four tiles in one row on a 360px screen (each tile at least 64px wide). After the wedding time it is replaced with "Today is the day" (on the day) or "Just married" (afterwards).
-- **Wish card** — the quote in `quote` italic, the name in `label-caps` `ink-muted`, a gold left rule. **Empty state:** "Be the first to leave a wish" plus a link to the RSVP form. **Loading:** three skeleton cards in `surface-alt` with a soft shimmer. **Error:** hide the section quietly rather than showing a broken wall.
+- **Wish card** — the quote in `quote` italic, the name in `label-caps` `ink-muted`, a gold left rule. **Empty state:** "Be the first to leave a wish" plus a link to the RSVP form. **Loading:** three skeleton cards in `surface-alt` with a soft shimmer (in a row on phones, a three-column grid on desktop). **Error:** hide the section quietly rather than showing a broken wall.
 - **Chip toggle** (attending, side) — 48px tall, `full` radius, `border`; the selected chip gets `highlight-soft` fill and a `primary` border. They are radio groups underneath, for keyboard and screen readers.
 - **Schedule item** — time (`label-caps`, `accent-ink`) · gold dot on a hairline · event name (`display-md` small) · optional one-line note.
 - **Venue card** — `card`; name, address, two buttons ("Open in Google Maps", "Add to calendar" — downloads an `.ics` file, with a Google Calendar link as a fallback).

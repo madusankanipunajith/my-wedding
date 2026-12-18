@@ -26,7 +26,7 @@ A single-page wedding invitation site that impresses guests, tells the couple's 
 | 5 | Wedding details | Date with a calendar-week strip where the wedding day sits inside a glowing, beating heart, day schedule as a timeline (e.g. arrival, Poruwa, lunch, homecoming), venue with Google Maps link, "Add to calendar" button, dress code (optional). |
 | 6 | Gallery | Optional couple photo grid. |
 | 7 | RSVP | Form (see §4). Shows a deadline. |
-| 8 | Wishes wall | Approved wishes, newest first, with animated cards. |
+| 8 | Wishes wall | Approved wishes, newest first: on phones, a swipeable row of cards that also auto-advances every 5 seconds (pausable, stops while touched), with the visible wish highlighted and progress dots below; masonry columns with "Show more" on desktop. |
 | 9 | Footer | Wax seal, quick links, "© 2026 Madhusanka & Madhumadhavi", **"Designed and developed by Madhusanka Nipunajith"**. |
 | 10 | Admin page (`/admin`) | Password-protected: view all RSVPs with totals, approve/hide wishes, export CSV. |
 
