@@ -5,7 +5,7 @@ title: "Guests read the whole invitation and share a polished link"
 parent: epic-madhu-wedding-site
 covers: [REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-38, REQ-39, REQ-41, REQ-42, REQ-46]
 invariants: [INV-3, INV-4, INV-5]
-context: [docs/DESIGN.md, docs/design/intro-mock.html, docs/project-brief.md, docs/design/mock-assets/couple.jpg, docs/design/mock-assets/hero-wide.jpg, public/brand/seal-mm.svg]
+context: [docs/DESIGN.md, docs/design/intro-mock.html, docs/project-brief.md, docs/design/mock-assets/couple.jpg, docs/design/mock-assets/hero-wide.jpg, docs/design/mock-assets/hero-tall.jpg, docs/design/mock-assets/ballet-poster.jpg, public/brand/seal-mm.svg]
 after: [3]
 refined: true
 hitl: false
@@ -79,6 +79,7 @@ A guest scrolls the shared couple photo with both names, our story, the wedding 
 **Gallery**
 
 - **REQ-17 — Shown with photos:** WHEN gallery photos are listed in the content file, the site shall show the gallery section titled "Gallery" over "Moments we love".
+- **REQ-17 — Placeholder photos:** WHILE the couple has not supplied gallery photos, the gallery shall show six tiles cropped from the existing placeholder photos listed in Notes.
 - **REQ-17 — Hidden without photos:** WHILE no gallery photos are listed, the site shall hide the gallery section.
 - **REQ-17 — No nav link without photos:** WHILE no gallery photos are listed, the navigation and footer shall omit the Gallery link.
 - **REQ-17 — Grid:** The gallery shall show two columns of alternating tall and square tiles on phones and three columns from 768 px.
@@ -140,7 +141,8 @@ A guest scrolls the shared couple photo with both names, our story, the wedding 
 | REQ-14 | Same at 360 px; network panel on load | No map at 360 px; at 1280 px the map loads only when the details section nears the screen | Browser DevTools |
 | REQ-16 | Date, venue and schedule ending 16:30; tap "Add to calendar"; open the Google link | Event "Madhusanka & Madhumadhavi's Wedding", 09:30–16:30 Asia/Colombo, at the venue, in Google and Apple Calendar; Google link pre-fills the same | Phone + desktop calendar apps |
 | REQ-16 | No schedule | Event ends 6 hours after the start | Calendar app or unit test |
-| REQ-17 | No gallery photos | No gallery section; no Gallery link in nav or footer | Browser |
+| REQ-17 | Default content | Gallery shows six placeholder tiles cropped from the existing placeholder photos; Gallery link in nav and footer | Browser |
+| REQ-17 | Gallery list emptied | No gallery section; no Gallery link in nav or footer | Browser, edited content |
 | REQ-17 / REQ-41 | Four gallery photos supplied | Two-column alternating grid at 360, three at 1280, `md` corners; photos load within a screen of view; tap opens full-screen; swipe and arrows move; Tab stays inside; Escape closes; focus returns to the tile | Browser, edited content |
 | REQ-41 | Built `public/photos/` | Couple and gallery photos are WebP, each at most 120 KB | List file sizes |
 | REQ-18 | Footer at 360 and 1280 px | Seal with shadow, links (one row on desktop), copyright and credit in `ink-muted` | Browser |
@@ -181,5 +183,6 @@ Verify: On the deployed site at 360px and desktop, every section renders without
 - Decision (2026-12-18): Parents' lines are left out until supplied.
 - Decision (2026-12-18): The desktop venue card embeds a free, keyless interactive Google Map, loaded only when near the screen, instead of DESIGN.md's static map image (static Google maps need a billed API key).
 - Decision (2026-12-18): The calendar event is "Madhusanka & Madhumadhavi's Wedding" in `Asia/Colombo`, ending at the last schedule item or 6 hours after the start.
+- Decision (2026-12-18): Until the couple adds photos, the gallery shows six placeholder tiles cropped from the existing AI placeholder images (`docs/design/mock-assets/hero-tall.jpg`, `hero-wide.jpg`, `couple.jpg`, `ballet-poster.jpg`): full frames plus tighter crops so tall and square tiles alternate. They are listed in the content file, so the real photos replace them in one place.
 - Decision (2026-12-18): The gallery title is "Gallery" over "Moments we love"; the share image URL uses `https://my-wedding-brown-delta.vercel.app`.
 - Decision (2026-12-18): The share image is a JPEG, because WhatsApp previews WebP unreliably; the nav seal is 34 px, as in the mock.
