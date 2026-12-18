@@ -84,6 +84,8 @@ motion:
   duration-slow: 1100ms
   stagger: 80ms
   reveal-distance: 24px
+  honey-pulse: 1s ease-in-out-silk, infinite (submit button's sending drops)
+  honey-drip: 2.2s ease-in-out-silk, infinite (hero scroll cue)
 components:
   button-primary:
     background: '{colors.primary}'
@@ -147,7 +149,7 @@ components:
 
 Fonts: Great Vibes (script), Cormorant Garamond (headings and quotes, italic for quotes), Jost (body and labels).
 
-**Logo SVG anatomy** (class names are the animation hooks): `.logo-script` (the "Madhu" outline, one path), `.logo-fork` (two gold hairlines, stroke only), `.logo-drop` (honey drop at the fork), `.logo-ending-groom` ("SANKA"), `.logo-ending-bride` ("MADHAVI"). Seal: `.seal-wax`, `.seal-well`, `.seal-ring-text`, `.seal-monogram`. Inline the SVG as a React component (not `<img>`) wherever it animates.
+**Logo SVG anatomy** (class names are the animation hooks): `.logo-script` (the "Madhu" outline, one path), `.logo-fork` (two gold hairlines, stroke only), `.logo-drop` (honey drop at the fork), `.logo-ending-groom` ("SANKA"), `.logo-ending-bride` ("MADHAVI"). Seal: `.seal-wax`, `.seal-well`, `.seal-ring-text`, `.seal-monogram`. The logo no longer animates (admin header only), so a plain `<img>` is fine; inline the seal as a React component wherever it animates (intro gate, ornaments).
 
 ## Brand & Style
 
@@ -159,7 +161,7 @@ A printed wedding invitation brought to life. Calm, airy and romantic, with one 
 - **ink** — all body text. **ink-muted** — captions, labels, parents' names.
 - **primary** — the hero names, the logo, headings, primary buttons, countdown digits. The strongest colour on the page; keep it to roughly 10% of any screen.
 - **accent** — gold for hairlines, the honey drop, dividers, button outlines, the timeline spine. Decorative only: it fails text contrast. Use **accent-ink** whenever gold text is needed (script section titles, kicker labels).
-- **highlight / highlight-soft** — blush: the hero glow (`radial-gradient` of `highlight-soft` into `surface`), selected states, the "attending" chip. Never for text.
+- **highlight / highlight-soft** — blush: selected states, the "attending" chip, the active wish's glow and the calendar heart. Never for text. (The photo hero has no blush glow.)
 - **wax trio + seal-letter** — the seal only.
 - **error / success** — form feedback only.
 
@@ -180,16 +182,16 @@ Mobile-first at 360–430px, single column, `margin-mobile` gutters, `section-ga
 | # | Section | Mobile | Desktop (≥ 768px) |
 |---|---|---|---|
 | 0 | **Intro** | Gate: seal + names + "Tap to begin", centred on `surface`. Then the full-screen ballet film and the cloud reveal (see Motion). | Film centred at full height with feathered edges on a warm gradient. |
-| 1 | **Hero** | Full-bleed couple photo panel, 88svh (min 520px), tall crop (`hero-tall`, 9:16). **Top, over the sky:** kicker "Together with their families" (`label-caps`, `accent-ink`), then the names in Great Vibes on three lines ("Madhusanka" / "&" / "Madhumadhavi", `clamp(50px, 13.5vw, 84px)`, `primary`, ampersand 0.62em in `accent-ink`). **Bottom band:** "are getting married", date (`display-md`), venue town. A cream fade at the top (0.8 → 0 over 46%) and a cream fade at the bottom (from 62%) keep text readable without covering faces; text also gets a soft cream `text-shadow`. Countdown tiles overlap the photo's bottom edge by 36px, then the scroll cue. No logo in the hero. | Wide crop (`hero-wide`, 16:9) via `<picture>` at aspect ≥ 1:1; names on one line with the "&" between. |
+| 1 | **Hero** | Full-bleed couple photo panel, 88svh (min 520px), tall crop (`hero-tall`, 9:16). **Top, over the sky:** kicker "Together with their families" (`label-caps`, `accent-ink`), then the names in Great Vibes on three lines ("Madhusanka" / "&" / "Madhumadhavi", `clamp(50px, 13.5vw, 84px)`, `primary`, ampersand 0.62em in `accent-ink`). **Bottom band:** "are getting married", date (`display-md`), venue town. A cream fade at the top (0.8 → 0 over 46%) and a cream fade at the bottom (from 62%) keep text readable without covering faces; text also gets a soft cream `text-shadow`. Countdown tiles overlap the photo's bottom edge by 36px, then the scroll cue (a 1px × 46px gold line with a honey drop dripping down it). No logo, glow or parallax in the hero. Until the couple supplies the date: "Date to be announced" and four tiles showing a dash; until the venue is known: "Venue to be announced". | Wide crop (`hero-wide`, 16:9) via `<picture>` at aspect ≥ 1:1; names on one line with the "&" between, at `clamp(40px, 7.8vw, 84px)` so they fit screens narrower than ~1000px. |
 | 2 | **The couple** | One shared couple photo in the arch shape (`min(86vw, 440px)`, 3:4, `object-position: 50% 25%`, soft warm shadow) with the clip-path uncover reveal. Below it, stacked: "Madhusanka" + "Beloved son of …", the seal ornament, "Madhumadhavi" + "Beloved daughter of …". | From 640px the two names sit side by side with the seal between them, under the photo. |
 | 3 | **Our story** | Vertical timeline: gold spine on the left, milestone dots, each milestone = date label, title, two lines, optional photo. | Spine centred, milestones alternate left and right. |
-| 4 | **Wedding details** | Calendar-week strip with the wedding day inside a glowing, beating heart → schedule timeline (time in `accent-ink`, event in `ink`) → venue card with "Open in Google Maps" + "Add to calendar" buttons → dress code line. | Calendar + schedule left, venue card with an embedded static map image right. |
+| 4 | **Wedding details** | Calendar-week strip with the wedding day inside a glowing, beating heart → schedule timeline (time in `accent-ink`, event in `ink`) → venue card with "Open in Google Maps" + "Add to calendar" buttons → dress code line. | Calendar + schedule left, venue card with an embedded interactive Google Map right (free, no API key, loaded only when the section nears the screen). |
 | 5 | **Gallery** *(optional)* | Two-column grid, alternating tall and square tiles; tap opens a full-screen swipeable lightbox. | Three columns. |
 | 6 | **RSVP** | Card on `surface-alt`. Deadline in the kicker. Fields: name, phone, attending (two large toggle chips), guest count (− / + stepper, shown only when attending), side (two chips), wish (textarea, 500-char counter). Full-width primary button. | Card max 560px, centred. |
-| 7 | **Wishes wall** | One horizontal swipe row, newest first: native CSS scroll-snap (`snap-x snap-mandatory`), each card 85% wide so the next one peeks in, settling with one card at the start edge. The row is a focusable region (`aria-label` "Wishes from our guests, swipe or use the arrow keys to see more"); Left/Right arrows move one card (instant under reduced motion). It also **auto-advances every 5s** (looping to the first card) with the safeguards in Motion → Wishes slider. Below the row: one dot per wish plus a 44px pause/play button. The whole row rises in once (standard reveal). | From 768px: masonry, two columns (three from `lg`), six wishes, then "Show more" adds six and hides when all are shown; cards stagger in and lift on hover. |
+| 7 | **Wishes wall** | One horizontal swipe row, newest first: native CSS scroll-snap (`snap-x snap-mandatory`), each card 85% wide so the next one peeks in, settling with one card at the start edge. The row is a focusable region (`aria-label` "Wishes from our guests, swipe or use the arrow keys to see more"); Left/Right arrows move one card (instant under reduced motion). It also **auto-advances every 5s** (looping to the first card) with the safeguards in Motion → Wishes slider. Below the row: one dot per wish plus a 48px pause/play button. With a single wish: one card in the active style, no auto-advance, no dots, no button. The whole row rises in once (standard reveal). | From 768px: masonry, two columns (three from `lg`), six wishes, then "Show more" adds six and hides when all are shown; cards stagger in and lift on hover. |
 | 8 | **Footer** | Wax seal (76px, soft drop shadow), quick links, "© 2026 Madhusanka & Madhumadhavi", "Designed and developed by Madhusanka Nipunajith" in `ink-muted`. | Same, single row for links. |
 | — | **Persistent** | Music button bottom-right (48px, safe-area aware). Nav: hidden at top; after the hero a slim bar slides in with the seal monogram + section links in a horizontal scroll. | Nav links fully visible. |
-| — | **/admin** | Plain and functional with the same tokens: password field → totals (families attending, total guests, bride side, groom side) → RSVP table → wishes list with Approve / Hide toggles → "Export CSV". No decorative motion. | Table full width. |
+| — | **/admin** | Plain and functional with the same tokens: password field → totals (families attending, total guests, bride side, groom side) → RSVP table → wishes list with Approve / Hide toggles → "Export CSV". No decorative motion. Not linked from the public site; the couple bookmarks the URL. | Table full width. |
 
 ## Elevation & Depth
 
@@ -201,9 +203,9 @@ Soft and invitation-like: `lg` for cards, `full` for buttons, chips and the musi
 
 ## Motion
 
-Library: Motion (`motion/react`). Animate only `transform`, `opacity`, `clip-path` and SVG stroke properties. At most one continuous animation on screen at a time.
+Library: Motion (`motion/react`). Animate only `transform`, `opacity`, `clip-path` and SVG stroke properties. At most one continuous animation on screen at a time. Named exception: the wishes slider's travelling light and its progress-dot fill run together.
 
-### Ballet film intro (about 7.5s, first visit only)
+### Ballet film intro (about 7.5s, every visit)
 
 **Reference implementation:** `docs/design/intro-mock.html` (source `scripts/templates/intro-mock.html`). Port its timings and cloud positions into Motion; behaviour must match.
 
@@ -219,7 +221,9 @@ Library: Motion (`motion/react`). Animate only `transform`, `opacity`, `clip-pat
 
 **Fallbacks:** if `play()` rejects or the video errors, skip straight to the clouds. If audio fails, the intro continues and the music button is hidden. Skip → 400ms fade of the whole overlay, then the hero reveal plays.
 
-**Repeat visits:** record the first full play in `localStorage`; later visits show the gate (tap still needed for music) and go straight to the clouds reveal, skipping the film.
+**Every visit:** the film plays on every visit so guests can watch it again; "Skip intro" is always available. Nothing about past visits is stored.
+
+**Music:** a soft, copyright-free placeholder chime loop in `public/audio/` plays until the couple supplies a licensed track; the file is named in the content file so the swap happens in one place. It fades 0 → 0.6 over 2s and loops.
 
 The page content is already rendered behind the overlay, so nothing waits on the animation.
 
@@ -236,15 +240,15 @@ The page content is already rendered behind the overlay, so nothing waits on the
 - **Photos:** `clip-path: inset(100% 0 0 0)` → `inset(0)` with an inner scale 1.08 → 1 over `duration-slow`, like a photo being uncovered.
 - **Story timeline:** the gold spine is a `scaleY` tied to the section's scroll progress (it grows as you scroll); each milestone dot pops in (scale 0 → 1, spring) when the spine reaches it, and its card slides from ±40px on the x axis.
 - **Calendar heart:** a 58px heart (24×24 viewBox path, stroke `highlight` 1.3, fill `highlight-soft`) sits behind the wedding day, whose number turns `primary` and semibold. On reveal the outline draws itself (dashoffset, 1.1s `ease-in-out-silk`, 300ms delay), the fill fades to 0.9 (800ms, at 1.2s), then from 1.6s it beats in a loop: a double "lub-dub" pulse (scale 1 → 1.12 → 1 → 1.07 → 1 over 1.6s) with a matching blush-and-gold glow (`drop-shadow` 3px → 10px + 18px). Reduced motion: drawn and filled, no beat.
-- **Parallax** (desktop only): hero glow and ornaments move at 0.15× scroll speed.
+- **Parallax** (desktop only): section ornaments move at 0.15× scroll speed. The photo hero has no parallax.
 - **Countdown:** each digit change rolls vertically (old digit up and out, new digit up and in, 400ms).
 
 ### Wishes slider (phones, < 768px)
 Reference: the wishes section of `docs/design/intro-mock.html`.
-- **Auto-advance:** after a card has been at the start edge for 5s, the row smooth-scrolls to the next one; after the last it returns to the first. The countdown restarts whenever a card settles, whether it arrived by timer, swipe, dot or key.
-- **Safeguards (WCAG 2.2.2):** the countdown stops while a finger, pointer or keyboard focus is on the row and restarts when it leaves; it runs only while at least half the row is on screen and the tab is visible; a pause/play button (`aria-pressed`, label "Pause the wishes slideshow" / "Play the wishes slideshow") stops it until pressed again; under reduced motion it never auto-advances and the button is hidden.
+- **Auto-advance:** after a card has been at the start edge for 5s, the row smooth-scrolls to the next one; after the last it returns to the first. A fresh 5s countdown starts whenever a card settles, whether it arrived by timer, swipe, dot or key (unless paused).
+- **Safeguards (WCAG 2.2.2):** the countdown stops while a finger, pointer or keyboard focus is on the row and starts a fresh 5s when it leaves (the pill empties); the dots and button sit outside the row region so using them never holds it; it runs only while at least half the row is on screen and the tab is visible; a pause/play button (`aria-pressed`, label "Pause the wishes slideshow" / "Play the wishes slideshow") stops it until pressed again; under reduced motion it never auto-advances and the button is hidden.
 - **Active card highlight:** the card at the start edge is the active one: full opacity, scale 1, a soft gold ring and blush glow (`0 0 0 1px` accent at 35% + `0 14px 34px` blush at 28%), and a light that travels around its edge: a 2px conic-gradient border (transparent → accent → blush → transparent) rotating once every 3.2s, masked to the border, with a faint gold `drop-shadow`. Inactive cards sit at opacity 0.62 and scale 0.96; all three properties transition over 500ms `ease-out-soft`. Reduced motion: a static gold-to-blush border, no rotation.
-- **Dots:** 9px outlined circles (accent border), each inside a 44px-tall tap target that jumps to its wish. Wishes already passed are filled at 35% accent. The current dot widens to a 28px pill whose gold fill grows left to right over the 5s countdown (paused while the slider is held or paused; full and still when auto-advance is off). `role="tablist"`, each dot `role="tab"` with "Wish n of N" and `aria-selected`.
+- **Dots:** 9px outlined circles (accent border), each inside a 48px-tall tap target that jumps to its wish (instantly under reduced motion). Wishes already passed are filled at 35% accent. The current dot widens to a 28px pill whose gold fill grows left to right over the 5s countdown (paused while the slider is held or paused; full and still when auto-advance is off). `role="tablist"`, each dot `role="tab"` with "Wish n of N" and `aria-selected`.
 - Desktop (≥ 768px) is unchanged: masonry with "Show more", no auto-advance, no dots.
 
 ### Interaction states
@@ -267,7 +271,7 @@ The tap goes straight to a 400ms crossfade into the site (no film, no clouds); t
 - **Chip toggle** (attending, side) — 48px tall, `full` radius, `border`; the selected chip gets `highlight-soft` fill and a `primary` border. They are radio groups underneath, for keyboard and screen readers.
 - **Schedule item** — time (`label-caps`, `accent-ink`) · gold dot on a hairline · event name (`display-md` small) · optional one-line note.
 - **Venue card** — `card`; name, address, two buttons ("Open in Google Maps", "Add to calendar" — downloads an `.ics` file, with a Google Calendar link as a fallback).
-- **Seal ornament** — a 56px seal between sections and couple cards; it rotates in from −8° with a scale spring when revealed.
+- **Seal ornament** — a 56px seal between sections and between the couple's names; it rotates in from −8° with a scale spring when revealed.
 
 ## Do's and Don'ts
 
@@ -278,5 +282,5 @@ The tap goes straight to a 400ms crossfade into the site (no film, no clouds); t
 - **Don't** use gold (`accent`) or blush (`highlight`) for text.
 - **Don't** put Great Vibes on anything under 32px, or on numbers.
 - **Don't** autoplay music or animate anything before the intro tap except the idle seal.
-- **Don't** add extra decorative motifs (bees, hearts, confetti cannons, sparkles). The honey drop is the only ornament.
+- **Don't** add extra decorative motifs (bees, hearts, confetti cannons, sparkles). The honey drop is the only ornament. Exceptions: the heart in the seal's "M" and the beating heart around the wedding day in the calendar.
 - **Don't** let any animation block reading: content must be readable within 300ms of entering view.

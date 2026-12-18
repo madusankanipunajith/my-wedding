@@ -127,7 +127,7 @@ Verify: On an iPhone and a 360px Android phone, the tap starts music and the fil
 ## References
 
 - parent — _bmad-output/epic-madhu-wedding-site/epic-madhu-wedding-site.md, sections Requirements and Notes
-- design — docs/DESIGN.md#ballet-film-intro-about-75s-first-visit-only
+- design — docs/DESIGN.md#ballet-film-intro-about-75s-every-visit
 - design — docs/DESIGN.md#interaction-states (music button)
 - design — docs/DESIGN.md#reduced-motion-prefers-reduced-motion-reduce
 - design — docs/DESIGN.md#layout--spacing (rows 0 Intro and Persistent)

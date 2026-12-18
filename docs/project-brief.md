@@ -19,7 +19,7 @@ A single-page wedding invitation site that impresses guests, tells the couple's 
 ### In scope
 | # | Section | Contents |
 |---|---------|----------|
-| 1 | Intro | Wax-seal gate, "Tap to begin". The tap unlocks background music (browsers block autoplay) and plays a short ballet film of the couple, then clouds roll in and part to reveal the site. Skippable; repeat visits skip the film. |
+| 1 | Intro | Wax-seal gate, "Tap to begin". The tap unlocks background music (browsers block autoplay) and plays a short ballet film of the couple, then clouds roll in and part to reveal the site. The film plays on every visit so guests can watch it again; "Skip intro" is always available. |
 | 2 | Hero | Full-screen couple photo with the couple's names written over it in script, "are getting married", wedding date, venue town, and a live countdown (days / hours / minutes / seconds). No logo. |
 | 3 | The couple | One shared couple photo, with both names and their parents' names below it. |
 | 4 | Our story | Timeline of milestones (how we met → proposal → wedding) with photos. |
@@ -28,7 +28,7 @@ A single-page wedding invitation site that impresses guests, tells the couple's 
 | 7 | RSVP | Form (see §4). Shows a deadline. |
 | 8 | Wishes wall | Approved wishes, newest first: on phones, a swipeable row of cards that also auto-advances every 5 seconds (pausable, stops while touched), with the visible wish highlighted and progress dots below; masonry columns with "Show more" on desktop. |
 | 9 | Footer | Wax seal, quick links, "© 2026 Madhusanka & Madhumadhavi", **"Designed and developed by Madhusanka Nipunajith"**. |
-| 10 | Admin page (`/admin`) | Password-protected: view all RSVPs with totals, approve/hide wishes, export CSV. |
+| 10 | Admin page (`/admin`) | Password-protected: view all RSVPs with totals (families attending, total guests, and attending guests per side), approve/hide wishes, export CSV. Not linked from the public site; the couple bookmarks the URL. Five wrong passwords from one IP within 10 minutes lock that IP out for the rest of the window. |
 
 Persistent UI: floating mute/unmute music button, sticky minimal nav.
 
@@ -124,5 +124,5 @@ Multi-language (Sinhala/Tamil), per-guest personalised links, email/SMS confirma
 - [ ] Our-story milestones (text + photos)
 - [ ] Couple photos: hero (one tall and one wide crop), The Couple section, gallery. AI-generated placeholders are in use until then.
 - [ ] Clear full-length photos of both of you, if the intro film and seal should be regenerated to resemble you
-- [ ] Background music track
+- [ ] Background music track (licensed or royalty-free). A generated copyright-free chime loop is used until then.
 - [ ] Colour palette: to be chosen from the UX designer's visual options
