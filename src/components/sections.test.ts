@@ -5,6 +5,7 @@ import type { GalleryPhoto } from '../content'
 import { CoupleSection } from './couple/CoupleSection'
 import { Footer } from './Footer'
 import { Nav } from './Nav'
+import { SectionTitle } from './Section'
 
 const groom = { name: 'Madhusanka', fullName: null, parents: null }
 const bride = { name: 'Madhumadhavi', fullName: null, parents: null }
@@ -78,6 +79,20 @@ describe.each([
 
   it('never link to /admin', () => {
     expect(renderToStaticMarkup(createElement(component, { site: { gallery: photos } }))).not.toContain('/admin')
+  })
+})
+
+describe('section title honey drop', () => {
+  it('sits under the subtitle as a hidden, out-of-flow 7 × 9 px gold drop', () => {
+    const html = renderToStaticMarkup(createElement(SectionTitle, { script: 'Wishes', subtitle: 'Love from our people' }))
+    const drop = html.match(/<span[^>]*data-honey-drop[^>]*>/)?.[0] ?? ''
+    expect(drop).toContain('aria-hidden="true"')
+    expect(drop).toMatch(/\babsolute\b/)
+    expect(drop).toContain('pointer-events-none')
+    expect(drop).toContain('h-[9px] w-[7px]')
+    expect(drop).toMatch(/(^|\s|")bg-accent(\s|")/)
+    expect(drop).toContain('rounded-[50%_50%_50%_50%/60%_60%_40%_40%]')
+    expect(html.indexOf('data-honey-drop')).toBeGreaterThan(html.indexOf('Love from our people'))
   })
 })
 

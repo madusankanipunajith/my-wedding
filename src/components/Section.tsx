@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { ease } from '../lib/motion'
 
 interface SectionProps {
@@ -28,13 +28,17 @@ interface SectionTitleProps {
   subtitle: string
 }
 
-/** The script word in `accent-ink` above a `display-md` subtitle in `primary`. */
+/**
+ * The script word in `accent-ink` above a `display-md` subtitle in `primary`. Once the subtitle has
+ * faded in, a honey drop drips beneath it, once per title (none under reduced motion).
+ */
 export function SectionTitle({ id, script, subtitle }: SectionTitleProps) {
   const reduced = useReducedMotion()
   const view = { once: true, amount: 0.2 } as const
+  const [subtitleShown, setSubtitleShown] = useState(false)
 
   return (
-    <div className="mb-11 text-center">
+    <div className="relative mb-11 text-center">
       <motion.h2
         id={id}
         className="font-script text-script-section font-normal text-accent-ink"
@@ -51,9 +55,25 @@ export function SectionTitle({ id, script, subtitle }: SectionTitleProps) {
         whileInView={{ opacity: 1 }}
         viewport={view}
         transition={{ duration: reduced ? 0.4 : 0.9, delay: 0.15, ease: ease.outSoft }}
+        onAnimationComplete={() => setSubtitleShown(true)}
       >
         {subtitle}
       </motion.p>
+      {!reduced && <HoneyDrop falling={subtitleShown} />}
     </div>
+  )
+}
+
+/** The brand's honey drop (7 × 9 px, the hero cue's shape): forms, swells, drips 24 px and fades, once. */
+function HoneyDrop({ falling }: { falling: boolean }) {
+  return (
+    <motion.span
+      aria-hidden
+      data-honey-drop
+      className="pointer-events-none absolute top-full left-1/2 -ml-[3.5px] block h-[9px] w-[7px] rounded-[50%_50%_50%_50%/60%_60%_40%_40%] bg-accent"
+      initial={{ opacity: 0, scale: 0, y: 0 }}
+      animate={falling ? { opacity: [0, 1, 1, 0], scale: [0, 1, 1, 1], y: [0, 0, 0, 24] } : undefined}
+      transition={{ duration: 1.2, delay: 0.3, times: [0, 0.3, 0.45, 1], ease: ease.inOutSilk }}
+    />
   )
 }
