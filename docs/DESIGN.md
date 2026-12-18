@@ -1,7 +1,7 @@
 ---
 name: Madhu
 description: Single-page wedding invitation for Madhusanka & Madhumadhavi — warm, romantic, honey-sweet, mobile-first.
-status: Approved — Honey & blush. Seal C is in use until the couple supplies photos (seal and intro clip may be revisited then).
+status: Approved — Honey & blush. Seal B ("Interlaced capitals") is in use (the intro clip may be revisited once the couple supplies photos).
 colors:
   surface: '#FFF8EE'
   surface-alt: '#F8EAD8'
