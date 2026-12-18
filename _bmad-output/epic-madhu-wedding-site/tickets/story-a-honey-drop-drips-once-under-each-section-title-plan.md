@@ -35,6 +35,7 @@ Oneshot: one small addition to the shared title component; every listed section 
 
 - `src/components/Section.tsx`: `SectionTitle` gains a `relative` wrapper and a `HoneyDrop` (`absolute top-full`, so it sits in the title's bottom margin and never affects layout). The subtitle's `onAnimationComplete` starts it; `whileInView` is `once`, so it plays once. Keyframes: opacity 0 → 1 → 1 → 0, scale 0 → 1, y 0 → 24 px, times 0 / 0.3 / 0.45 / 1 over 1.2 s, `ease.inOutSilk`, 0.3 s delay. Not rendered under reduced motion.
 - `src/components/sections.test.ts`: static-markup check (hidden, absolute, untappable, 7 × 9 px, `bg-accent`, after the subtitle).
+- Decision (2026-12-19, owner): the drop now drips again each time a title comes back into view (overrides REQ-53 "Once"). The title's own reveal still plays once. `SectionTitle` watches the title with `useInView` (amount 0.2) and remounts the drop (`key`) on each entry after the subtitle has shown.
 
 ## Verification
 
@@ -49,3 +50,4 @@ Pass 1 (quick): 3 findings.
 - low · reject -- `ease.inOutSilk` applies per keyframe step (swell, hold, drip and fade), not once over the whole 1.2 s. Each phase is silk-eased within the 1.2 s window, which matches DESIGN.md's "(1.2s, ease-in-out-silk)"; respacing the times like the butterflies adds complexity for no visible difference.
 - low · patch -- No test for "no drop under reduced motion". Added `src/components/sectionTitle.reduced.test.ts` (file-level mock of `useReducedMotion`).
 - low · patch -- `bg-accent` substring check would pass for `bg-accent-ink`; the drop shape was unasserted. Tightened to a whole-class match and added the shape class.
+

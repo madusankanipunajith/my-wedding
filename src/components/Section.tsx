@@ -1,5 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react'
-import { useState, type ReactNode } from 'react'
+import { motion, useInView, useReducedMotion } from 'motion/react'
+import { useRef, useState, type ReactNode } from 'react'
 import { ease } from '../lib/motion'
 
 interface SectionProps {
@@ -30,15 +30,27 @@ interface SectionTitleProps {
 
 /**
  * The script word in `accent-ink` above a `display-md` subtitle in `primary`. Once the subtitle has
- * faded in, a honey drop drips beneath it, once per title (none under reduced motion).
+ * faded in, a honey drop drips beneath it, and again each time the title comes back into view
+ * (none under reduced motion).
  */
 export function SectionTitle({ id, script, subtitle }: SectionTitleProps) {
   const reduced = useReducedMotion()
   const view = { once: true, amount: 0.2 } as const
+  const title = useRef<HTMLDivElement>(null)
+  const inView = useInView(title, { amount: 0.2 })
   const [subtitleShown, setSubtitleShown] = useState(false)
+  const [drips, setDrips] = useState(0)
+
+  // A fresh drip each time the shown title (re)enters view.
+  const ready = inView && subtitleShown
+  const [wasReady, setWasReady] = useState(ready)
+  if (ready !== wasReady) {
+    setWasReady(ready)
+    if (ready) setDrips((n) => n + 1)
+  }
 
   return (
-    <div className="relative mb-11 text-center">
+    <div ref={title} className="relative mb-11 text-center">
       <motion.h2
         id={id}
         className="font-script text-script-section font-normal text-accent-ink"
@@ -59,12 +71,12 @@ export function SectionTitle({ id, script, subtitle }: SectionTitleProps) {
       >
         {subtitle}
       </motion.p>
-      {!reduced && <HoneyDrop falling={subtitleShown} />}
+      {!reduced && <HoneyDrop key={drips} falling={drips > 0} />}
     </div>
   )
 }
 
-/** The brand's honey drop (7 × 9 px, the hero cue's shape): forms, swells, drips 24 px and fades, once. */
+/** The brand's honey drop (7 × 9 px, the hero cue's shape): forms, swells, drips 24 px and fades. */
 function HoneyDrop({ falling }: { falling: boolean }) {
   return (
     <motion.span
