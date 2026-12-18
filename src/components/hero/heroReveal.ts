@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react'
 
 /**
- * The single trigger for the hero reveal. The page calls it on load today; the intro's cloud
- * reveal will call it instead. Only the first call starts the reveal.
+ * The single trigger for the hero reveal. Only the intro calls it (450 ms into the clouds parting,
+ * or as it fades out on skip and reduced motion), never the page load. Only the first call starts it.
  */
 let started = false
 const listeners = new Set<() => void>()

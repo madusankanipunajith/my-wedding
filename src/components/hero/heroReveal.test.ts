@@ -18,7 +18,7 @@ describe('startHeroReveal', () => {
     reveal.subscribeHeroReveal(listener)
     reveal.startHeroReveal()
     reveal.startHeroReveal()
-    reveal.startHeroReveal() // the page-load call arriving after an earlier trigger
+    reveal.startHeroReveal() // e.g. the skip fade's call after the intro already triggered it
     expect(listener).toHaveBeenCalledTimes(1)
     expect(reveal.heroRevealStarted()).toBe(true)
   })

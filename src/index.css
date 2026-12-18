@@ -65,6 +65,28 @@
   --animate-honey-drip: honey-drip 2.2s var(--ease-in-out-silk) infinite;
   /* Duration matches DWELL_MS in src/components/wishes/slideshow.ts. */
   --animate-wish-fill: wish-fill 5s linear forwards;
+  --animate-breathe: breathe 2.4s var(--ease-in-out-silk) infinite;
+  --animate-tap-pulse: tap-pulse 1.8s var(--ease-in-out-silk) infinite;
+  --animate-eq: eq 0.9s var(--ease-in-out-silk) infinite;
+
+  @keyframes breathe {
+    50% {
+      transform: scale(1.03);
+    }
+  }
+
+  @keyframes tap-pulse {
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  /* From the bars' resting `scale: 1 0.3125` (5 of 16 px) up to full height. */
+  @keyframes eq {
+    50% {
+      scale: 1;
+    }
+  }
 
   @keyframes wish-fill {
     from {
@@ -168,6 +190,26 @@
   &.wish-light::before {
     opacity: 1;
     animation-play-state: running;
+  }
+}
+
+/* Intro film: full height and centred with feathered sides; covers the screen at 9:16 and narrower. */
+@utility intro-film {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+
+  @media (max-aspect-ratio: 9/16) {
+    width: 100%;
+    object-fit: cover;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 

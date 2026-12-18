@@ -28,6 +28,8 @@ export interface SiteContent {
   weddingDateTime: string | null
   venue: Venue | null
   dressCode: string | null
+  /** Background music, requested only after the guest taps the intro gate. Loops, so it must loop cleanly. */
+  music: string
 }
 
 export const content: SiteContent = {
@@ -42,6 +44,8 @@ export const content: SiteContent = {
     mapsUrl: 'https://www.google.com/maps/place/avenra+gardens/data=!4m2!3m1!1s0x3ae2eec1cf287c89:0xe14018d2425ce2f2',
   },
   dressCode: 'Pastel traditional',
+  // Generated placeholder (`npm run music`) until the couple supplies a licensed track.
+  music: '/audio/placeholder-chime.wav',
 }
 
 export function placeholder(what: string): string {
