@@ -455,7 +455,7 @@ const docDir = path.join(root, 'docs/design');
 fs.mkdirSync(brandDir, { recursive: true });
 fs.mkdirSync(docDir, { recursive: true });
 
-const CHOSEN = { direction: 'honey', seal: 'C' };
+const CHOSEN = { direction: 'honey', seal: 'B' };
 
 const cards = [];
 for (const d of directions) {
