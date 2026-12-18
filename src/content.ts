@@ -2,7 +2,7 @@
  * Everything the couple supplies lives here. `null` means "not supplied yet":
  * the UI shows `placeholder(...)` in its place.
  *
- * SAMPLE VALUES: the date, deadline, parents and dress code below are fictional stand-ins
+ * SAMPLE VALUES: the date, deadline, parents, schedule and dress code below are fictional stand-ins
  * that are live on the public site. Replace them with the couple's details. The venue is real.
  */
 export interface Person {
@@ -69,7 +69,12 @@ export const content: SiteContent = {
     address: 'Negombo, Sri Lanka',
     mapsUrl: 'https://www.google.com/maps/place/avenra+gardens/data=!4m2!3m1!1s0x3ae2eec1cf287c89:0xe14018d2425ce2f2',
   },
-  schedule: null,
+  schedule: [
+    { time: '09:30', event: 'Arrival & welcome' },
+    { time: '10:15', event: 'Poruwa ceremony' },
+    { time: '12:30', event: 'Lunch' },
+    { time: '16:30', event: 'Going-away' },
+  ],
   milestones: null,
   // Placeholder crops made by `npm run photos` until the couple supplies their own.
   gallery: [
