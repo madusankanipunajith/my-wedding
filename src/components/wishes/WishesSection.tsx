@@ -123,7 +123,7 @@ export function SwipeRow({ wishes }: { wishes: Wish[] }) {
       >
         <ul
           ref={row}
-          className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-gutter -mt-4 -mb-6 px-gutter pt-5 pb-12"
+          className="scrollbar-none flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-gutter -mt-4 -mb-6 px-gutter pt-5 pb-12"
         >
           {wishes.map((wish, i) => (
             <li

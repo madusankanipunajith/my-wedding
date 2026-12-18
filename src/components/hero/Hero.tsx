@@ -27,7 +27,7 @@ export function Hero() {
   const town = content.venue?.town.trim()
 
   return (
-    <section id="top" tabIndex={-1} aria-labelledby="hero-names" className="pb-16 text-center outline-none">
+    <section id="top" tabIndex={-1} aria-labelledby="hero-names" className="text-center outline-none">
       <div className="relative h-[88svh] min-h-[520px] overflow-hidden bg-surface-alt">
         <HeroPhoto started={started} reduced={reduced} />
         <div aria-hidden className="absolute inset-0" style={{ background: shade }} />

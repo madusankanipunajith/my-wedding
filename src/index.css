@@ -277,4 +277,37 @@
     outline: 2px solid var(--color-primary);
     outline-offset: 3px;
   }
+
+  /* Scrollbar: a slim honey-to-blush pill on cream paper, deepening to the wax tones on hover. */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface);
+    box-shadow: inset 1px 0 0 var(--color-border);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background: linear-gradient(var(--color-accent), var(--color-highlight)) padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(var(--color-accent-ink), var(--color-wax)) padding-box;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--color-surface);
+  }
+
+  /* Chrome and Safari ignore the ::-webkit-scrollbar rules once these are set, so only Firefox gets them. */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-accent) var(--color-surface);
+    }
+  }
 }
