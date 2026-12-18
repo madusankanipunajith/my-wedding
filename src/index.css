@@ -63,6 +63,17 @@
 
   --animate-honey-pulse: honey-pulse 1s var(--ease-in-out-silk) infinite;
   --animate-honey-drip: honey-drip 2.2s var(--ease-in-out-silk) infinite;
+  /* Duration matches DWELL_MS in src/components/wishes/slideshow.ts. */
+  --animate-wish-fill: wish-fill 5s linear forwards;
+
+  @keyframes wish-fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
 
   @keyframes honey-drip {
     0% {
@@ -102,6 +113,62 @@
   letter-spacing: var(--text-label-caps--letter-spacing);
   font-weight: 500;
   text-transform: uppercase;
+}
+
+/* Wishes slider: a 2px gold-to-blush light travelling around the active card's border. */
+@property --wish-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes wish-orbit {
+  to {
+    --wish-angle: 360deg;
+  }
+}
+
+@utility wish-light {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: calc(var(--radius-lg) + 2px);
+    padding: 2px;
+    pointer-events: none;
+    background: conic-gradient(
+      from var(--wish-angle),
+      transparent 0 62%,
+      rgb(212 162 76 / 0.9) 74%,
+      var(--color-highlight) 84%,
+      transparent 96%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    filter: drop-shadow(0 0 4px rgb(212 162 76 / 0.7));
+    opacity: 0;
+    transition: opacity 500ms var(--ease-out-soft);
+    animation: wish-orbit 3.2s linear infinite paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      animation: none;
+      background: linear-gradient(var(--color-accent), var(--color-highlight));
+    }
+  }
+}
+
+@utility wish-light-on {
+  &.wish-light::before {
+    opacity: 1;
+    animation-play-state: running;
+  }
 }
 
 @layer base {

@@ -4,6 +4,7 @@ import { reveal, revealDistance, stagger } from '../../lib/motion'
 import { Section, SectionTitle } from '../Section'
 import { fetchWishes, type Wish } from './fetchWishes'
 import { useMediaQuery } from './useMediaQuery'
+import { useWishSlideshow } from './useWishSlideshow'
 import { WishCard, WishSkeleton } from './WishCard'
 
 const PAGE = 6
@@ -81,10 +82,20 @@ function EmptyWall() {
   )
 }
 
-/** Phone layout: one native scroll-snap row. It moves only under the guest's finger, wheel or arrow keys. */
-function SwipeRow({ wishes }: { wishes: Wish[] }) {
-  const reduced = useReducedMotion()
+const cardActive =
+  'opacity-100 scale-100 shadow-[0_0_0_1px_rgba(212,162,76,.35),0_14px_34px_rgba(201,139,139,.28)] wish-light-on'
+const cardInactive = 'opacity-62 scale-96'
+
+/**
+ * Phone layout: one native scroll-snap row that moves under the guest's finger, wheel or arrow keys, and also
+ * glides to the next wish every 5 s (see `useWishSlideshow`). The card at the start edge is highlighted;
+ * dots and a pause/play button sit below, outside the region, so using them never holds the row.
+ */
+export function SwipeRow({ wishes }: { wishes: Wish[] }) {
+  const reduced = useReducedMotion() ?? false
   const row = useRef<HTMLUListElement>(null)
+  const region = useRef<HTMLDivElement>(null)
+  const slideshow = useWishSlideshow({ row, region, count: wishes.length, reduced })
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
@@ -97,28 +108,92 @@ function SwipeRow({ wishes }: { wishes: Wish[] }) {
   }
 
   return (
-    <motion.div
-      role="region"
-      aria-label="Wishes from our guests, swipe or use the arrow keys to see more"
-      tabIndex={0}
-      onKeyDown={onKeyDown}
-      className="-mx-gutter rounded-lg"
-      initial={{ opacity: 0, y: reduced ? 0 : revealDistance }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={reveal}
-    >
-      <ul
-        ref={row}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-gutter px-gutter pt-1 pb-6"
+    <>
+      <motion.div
+        ref={region}
+        role="region"
+        aria-label="Wishes from our guests, swipe or use the arrow keys to see more"
+        tabIndex={0}
+        onKeyDown={onKeyDown}
+        className="-mx-gutter rounded-lg"
+        initial={{ opacity: 0, y: reduced ? 0 : revealDistance }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={reveal}
       >
-        {wishes.map((wish, i) => (
-          <li key={i} className="w-[85%] shrink-0 snap-start">
-            <WishCard wish={wish} className="h-full" />
-          </li>
+        <ul
+          ref={row}
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-gutter -mt-4 -mb-6 px-gutter pt-5 pb-12"
+        >
+          {wishes.map((wish, i) => (
+            <li
+              key={i}
+              className={`wish-light relative w-[85%] shrink-0 snap-start rounded-lg transition-[opacity,scale,box-shadow] duration-500 ease-out-soft motion-reduce:transition-[opacity,box-shadow] ${i === slideshow.active ? cardActive : cardInactive}`}
+            >
+              <WishCard wish={wish} className="h-full" />
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+      {wishes.length >= 2 && <WishNav count={wishes.length} reduced={reduced} {...slideshow} />}
+    </>
+  )
+}
+
+type WishNavProps = {
+  count: number
+  reduced: boolean
+  active: number
+  paused: boolean
+  running: boolean
+  cycle: number
+  togglePause: () => void
+  goTo: (i: number) => void
+}
+
+/** Progress dots (a tab list that jumps to each wish) and the pause/play button, hidden under reduced motion. */
+export function WishNav({ count, reduced, active, paused, running, cycle, togglePause, goTo }: WishNavProps) {
+  return (
+    <div className="flex items-center justify-center gap-3">
+      <div role="tablist" aria-label="Wishes" className="flex items-center gap-2">
+        {Array.from({ length: count }, (_, i) => (
+          <button
+            key={i}
+            type="button"
+            role="tab"
+            aria-selected={i === active}
+            aria-label={`Wish ${i + 1} of ${count}`}
+            onClick={() => goTo(i)}
+            className="grid min-h-12 min-w-6 cursor-pointer place-items-center border-0 bg-transparent p-0"
+          >
+            <span
+              className={`relative block h-[9px] overflow-hidden rounded-full border border-accent transition-[width,background-color] duration-400 ease-out-soft ${
+                i === active ? 'w-7 bg-accent/25' : i < active ? 'w-[9px] bg-accent/35' : 'w-[9px] bg-transparent'
+              }`}
+            >
+              {i === active && (
+                <span
+                  key={cycle}
+                  className={`absolute inset-0 origin-left bg-accent ${reduced ? 'scale-x-100' : 'animate-wish-fill'}`}
+                  style={reduced ? undefined : { animationPlayState: running ? 'running' : 'paused' }}
+                />
+              )}
+            </span>
+          </button>
         ))}
-      </ul>
-    </motion.div>
+      </div>
+      {!reduced && (
+        <button
+          type="button"
+          aria-pressed={paused}
+          aria-label={paused ? 'Play the wishes slideshow' : 'Pause the wishes slideshow'}
+          onClick={togglePause}
+          className="grid size-12 cursor-pointer place-items-center rounded-full border border-border bg-transparent p-0 text-xs text-primary"
+        >
+          <span aria-hidden="true">{paused ? '\u25B6\uFE0E' : '\u275A\u275A'}</span>
+        </button>
+      )}
+    </div>
   )
 }
 
