@@ -10,6 +10,8 @@ export interface Person {
 
 export interface Venue {
   name: string
+  /** Shown under the date in the hero, e.g. "Kandy". */
+  town: string
   address: string
   mapsUrl: string
 }

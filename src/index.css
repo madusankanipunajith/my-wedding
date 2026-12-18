@@ -62,6 +62,25 @@
   --ease-in-out-silk: cubic-bezier(0.65, 0, 0.35, 1);
 
   --animate-honey-pulse: honey-pulse 1s var(--ease-in-out-silk) infinite;
+  --animate-honey-drip: honey-drip 2.2s var(--ease-in-out-silk) infinite;
+
+  @keyframes honey-drip {
+    0% {
+      opacity: 0;
+      transform: translateY(0);
+    }
+    20% {
+      opacity: 1;
+    }
+    80% {
+      opacity: 1;
+      transform: translateY(38px);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(42px);
+    }
+  }
 
   @keyframes honey-pulse {
     0%,
