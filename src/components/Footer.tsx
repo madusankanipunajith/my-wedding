@@ -1,20 +1,26 @@
+import { useRef } from 'react'
 import { content, type SiteContent } from '../content'
 import { shownSections } from '../lib/sections'
+import { Butterflies } from './footer/Butterflies'
 
 export function Footer({ site = content, inert }: { site?: Pick<SiteContent, 'gallery'>; inert?: boolean }) {
+  const ref = useRef<HTMLElement>(null)
   return (
     <footer
+      ref={ref}
       id="footer"
       inert={inert}
-      className="border-t border-border px-gutter pt-14 pb-[90px] text-center"
+      className="overflow-x-clip border-t border-border px-gutter pt-14 pb-[90px] text-center"
     >
-      <img
-        src="/brand/seal-mm.svg"
-        alt=""
-        width={76}
-        height={76}
-        className="mx-auto block size-[76px] drop-shadow-[0_6px_8px_rgba(0,0,0,0.15)]"
-      />
+      <Butterflies footerRef={ref}>
+        <img
+          src="/brand/seal-mm.svg"
+          alt=""
+          width={76}
+          height={76}
+          className="mx-auto block size-[76px] drop-shadow-[0_6px_8px_rgba(0,0,0,0.15)]"
+        />
+      </Butterflies>
       <nav aria-label="Quick links" className="mt-6">
         <ul className="m-0 flex list-none flex-wrap justify-center gap-x-2 p-0 md:flex-nowrap md:gap-x-4">
           {shownSections(site).map((section) => (

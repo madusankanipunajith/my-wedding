@@ -68,6 +68,7 @@
   --animate-breathe: breathe 2.4s var(--ease-in-out-silk) infinite;
   --animate-tap-pulse: tap-pulse 1.8s var(--ease-in-out-silk) infinite;
   --animate-eq: eq 0.9s var(--ease-in-out-silk) infinite;
+  --animate-wing-beat: wing-beat 180ms var(--ease-in-out-silk) infinite;
   --animate-heartbeat:
     heartbeat 1.6s var(--ease-in-out-silk) infinite, heartglow 1.6s var(--ease-in-out-silk) infinite;
 
@@ -115,6 +116,13 @@
   @keyframes eq {
     50% {
       scale: 1;
+    }
+  }
+
+  /* `scale`, not `transform`, so the landing fold can transition on from wherever the beat stopped. */
+  @keyframes wing-beat {
+    50% {
+      scale: 0.35 1;
     }
   }
 
