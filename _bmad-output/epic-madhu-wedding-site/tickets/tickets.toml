@@ -90,3 +90,48 @@ hitl = false
 risk = "medium"
 refine = true
 notes = ["Decision (2026-12-17): no link to /admin anywhere on the public site, footer included; the couple bookmarks the URL."]
+
+[[entry]]
+id = 7
+type = "story"
+title = "Every seal on the site becomes seal B, Interlaced capitals"
+description = "The wax seal switches from design C to design B everywhere it appears: intro gate, nav, section ornaments, footer, favicon and the muted music icon."
+verify = "On the deployed site, the intro gate, nav, ornaments, footer, browser tab icon and muted music button all show the two interlaced M's with the small heart."
+covers = ["REQ-51"]
+invariants = ["INV-4"]
+context = ["docs/DESIGN.md", "docs/design/seal-options.html", "public/brand/seal-options/seal-b-honey.svg", "scripts/build-brand.mjs"]
+references = ["design — docs/DESIGN.md#enhancements", "design — docs/DESIGN.md#assets", "design — docs/design/seal-options.html"]
+after = []
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "Two butterflies fly in and land on the footer seal"
+description = "When the footer first comes into view, two small butterflies flutter in from either side, land on the seal and rest there for the rest of the visit."
+verify = "On a 360px phone and desktop, scrolling to the footer brings two butterflies in once; they land on the seal and stay still; reduced motion shows them already resting."
+covers = ["REQ-52"]
+invariants = ["INV-3", "INV-4"]
+context = ["docs/DESIGN.md", "public/brand/seal-mm.svg"]
+references = ["design — docs/DESIGN.md#enhancements", "design — docs/DESIGN.md#layout--spacing"]
+after = [7]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 9
+type = "story"
+title = "A honey drop drips once under each section title"
+description = "As each section title reveals, a single gold honey drop forms under its subtitle, drips down and fades, once per title per visit."
+verify = "Scrolling the page at 360px and desktop, each section title shows one honey drop dripping once; scrolling back does not repeat it; reduced motion shows none."
+covers = ["REQ-53"]
+invariants = ["INV-3", "INV-4"]
+context = ["docs/DESIGN.md"]
+references = ["design — docs/DESIGN.md#enhancements", "design — docs/DESIGN.md#scroll-reveals"]
+after = []
+hitl = false
+risk = "low"
+refine = true

@@ -40,7 +40,7 @@ Multi-language (Sinhala/Tamil), per-guest personalised links, email/SMS confirma
 "Madhu" (මධු) means *honey / sweetness*, the shared root of both names.
 
 - **Names (confirmed):** groom **Madhusanka**, bride **Madhumadhavi** (one word, lowercase second "m"). Both literally begin with "Madhu".
-- **Main mark: the wax seal** (`public/brand/seal-mm.svg`, design C "One M, one heart"): a single capital M for the shared "Madhu" with a heart in its V, and "MADHUSANKA" / "MADHUMADHAVI" around the ring. Used on the intro gate, nav, footer, section ornaments and favicon. May be revisited once the couple's photos are available (alternatives in `public/brand/seal-options/`).
+- **Main mark: the wax seal** (`public/brand/seal-mm.svg`, design B "Interlaced capitals"): two capital M's woven together, one slightly raised, with a small heart where they meet, and "MADHUSANKA" / "MADHUMADHAVI" around the ring. Used on the intro gate, nav, footer, section ornaments and favicon. May be revisited once the couple's photos are available (alternatives in `public/brand/seal-options/`).
 - **"Madhu" wordmark** (`public/brand/logo-madhu.svg`): kept for the admin page header only; not shown to guests.
 - **Motif:** a single honey drop as the recurring ornament.
 

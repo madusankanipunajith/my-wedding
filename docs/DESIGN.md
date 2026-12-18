@@ -141,7 +141,7 @@ components:
 |---|---|
 | `public/brand/logo-madhu.svg` | "Madhu" wordmark. Admin header only; not used on the public pages. |
 | `docs/design/mock-assets/hero-tall.jpg`, `hero-wide.jpg`, `couple.jpg` | Placeholder couple photos (AI-generated, matching the film couple). Move to `public/photos/` as WebP in the build; replaced by the couple's real photos later. |
-| `public/brand/seal-mm.svg` | Wax seal (design C, "One M, one heart"). The site's mark: intro gate, nav, footer, favicon (export 32/180/512 px PNGs), section ornaments. |
+| `public/brand/seal-mm.svg` | Wax seal (design B, "Interlaced capitals"; see Enhancements). The site's mark: intro gate, nav, footer, favicon (export 32/180/512 px PNGs), section ornaments. |
 | `public/brand/seal-options/` | Alternatives A–E in all palettes, kept for the later revisit. |
 | `docs/design/intro-mock.html` | Clickable prototype of the intro and every section; the motion reference. |
 | `docs/design/colour-directions.html`, `seal-options.html` | Decision records. |
@@ -282,5 +282,18 @@ The tap goes straight to a 400ms crossfade into the site (no film, no clouds); t
 - **Don't** use gold (`accent`) or blush (`highlight`) for text.
 - **Don't** put Great Vibes on anything under 32px, or on numbers.
 - **Don't** autoplay music or animate anything before the intro tap except the idle seal.
-- **Don't** add extra decorative motifs (bees, hearts, confetti cannons, sparkles). The honey drop is the only ornament. Exceptions: the heart in the seal's "M" and the beating heart around the wedding day in the calendar.
+- **Don't** add extra decorative motifs (bees, hearts, confetti cannons, sparkles). The honey drop is the only ornament. Exceptions: the small heart where the seal's two M's meet, the beating heart around the wedding day in the calendar, and the footer butterflies (see Enhancements).
 - **Don't** let any animation block reading: content must be readable within 300ms of entering view.
+
+## Enhancements
+
+Dated additions after the first release. Each one overrides anything earlier in this file that it contradicts. Add new ones at the end.
+
+### 2026-12-18 · Seal B, "Interlaced capitals"
+The site's seal changes from C to B: two capital M's woven together, one slightly raised, with a small heart where they meet, in the same round wax with "MADHUSANKA" / "MADHUMADHAVI" around the ring. Set `CHOSEN.seal = 'B'` in `scripts/build-brand.mjs`, run `npm run brand`, then `npm run photos` to refresh the favicons. Everything that uses `seal-mm.svg` follows: intro gate, nav, section ornaments, footer, favicon and the muted music icon.
+
+### 2026-12-18 · Butterflies land on the footer seal
+Two small butterflies (wings a `wax-light` → `highlight-soft` gradient, body and antennae `accent-ink`, about 22px and 18px wingspan) wait off-screen. When at least half of the footer is in view for the first time, they flutter in from the left and the right on gentle curving paths (2.4s and 2.8s, `ease-in-out-silk`, wings beating about every 180ms), land on the seal's top edge, fold their wings over 400ms and rest. Once per page load: they stay resting and never fly again, so nothing loops. Decorative only (`aria-hidden`). Reduced motion: they are already resting on the seal, with no flight. Named exception to the "no extra decorative motifs" rule.
+
+### 2026-12-18 · A honey drop on each section title
+When a section title reveals (The Couple, Our Story, Wedding Details, Gallery, RSVP, Wishes), a single gold honey drop (`accent`, the logo's drop shape, 7 × 9px) forms under the subtitle 300ms after it appears, swells, drips 24px down and fades (1.2s, `ease-in-out-silk`). Once per title per page load. Decorative only. Reduced motion: no drop. This replaces the idea of a bee: bees stay off-brand.
