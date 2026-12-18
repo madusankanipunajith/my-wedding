@@ -2,7 +2,7 @@
  * Countdown to the wedding in Sri Lanka time (UTC+05:30). Pure UTC arithmetic: the guest's
  * own time zone never enters, so every guest sees the same remaining time.
  */
-const SRI_LANKA_OFFSET_MS = 330 * 60_000
+export const SRI_LANKA_OFFSET_MS = 330 * 60_000
 
 export type CountdownState =
   | { kind: 'tbd' }

@@ -68,6 +68,36 @@
   --animate-breathe: breathe 2.4s var(--ease-in-out-silk) infinite;
   --animate-tap-pulse: tap-pulse 1.8s var(--ease-in-out-silk) infinite;
   --animate-eq: eq 0.9s var(--ease-in-out-silk) infinite;
+  --animate-heartbeat:
+    heartbeat 1.6s var(--ease-in-out-silk) infinite, heartglow 1.6s var(--ease-in-out-silk) infinite;
+
+  /* A double "lub-dub" pulse. `scale`, not `transform`, so it composes with the centring translate. */
+  @keyframes heartbeat {
+    0%,
+    30%,
+    60%,
+    100% {
+      scale: 1;
+    }
+    15% {
+      scale: 1.12;
+    }
+    45% {
+      scale: 1.07;
+    }
+  }
+
+  @keyframes heartglow {
+    0%,
+    60%,
+    100% {
+      filter: drop-shadow(0 0 3px rgb(201 139 139 / 0.45));
+    }
+    15%,
+    45% {
+      filter: drop-shadow(0 0 10px rgb(201 139 139 / 0.95)) drop-shadow(0 0 18px rgb(212 162 76 / 0.55));
+    }
+  }
 
   @keyframes breathe {
     50% {
@@ -190,6 +220,14 @@
   &.wish-light::before {
     opacity: 1;
     animation-play-state: running;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 
