@@ -4,18 +4,54 @@ import { describe, expect, it } from 'vitest'
 import { MusicButtonView } from '../music/MusicButton'
 import { Intro } from './Intro'
 
-describe('intro gate (REQ-01)', () => {
+describe('intro gate (REQ-01, REQ-54)', () => {
   const html = renderToStaticMarkup(createElement(Intro, { onDone: () => {} }))
   const video = html.match(/<video[^>]*>/)?.[0] ?? ''
 
-  it('is one button labelled "Open the invitation" holding the seal, names and tap label', () => {
-    const gate = html.match(/<button[^>]*aria-label="Open the invitation"[^>]*>([\s\S]*?)<\/button>/)
-    expect(gate).not.toBeNull()
-    expect(html.match(/aria-label="Open the invitation"/g)).toHaveLength(1)
-    expect(gate![1]).toContain('/brand/seal-mm.svg')
-    expect(gate![1]).toContain('Madhusanka &amp; Madhumadhavi')
-    expect(gate![1]).toContain('Tap to begin')
-    expect(gate![0]).not.toContain('disabled=""')
+  it('draws two velvet curtain panels, each with a gold inner trim', () => {
+    const panels = html.match(/<div[^>]*class="curtain-velvet[^"]*"[^>]*>(.*?)<\/div>/g) ?? []
+    expect(panels).toHaveLength(2)
+    expect(panels[0]).toContain('left-0 w-1/2 origin-left')
+    expect(panels[1]).toContain('right-0 w-1/2 origin-right')
+    for (const panel of panels) expect(panel).toMatch(/w-\[3px\] bg-accent/)
+  })
+
+  it('shows seal B at most 150 px wide, then the three lines in order, in seal-letter cream', () => {
+    const seal = html.match(/<img[^>]*src="\/brand\/seal-mm.svg"[^>]*>/)?.[0] ?? ''
+    expect(seal).toContain('w-[min(36vw,150px)]')
+    const order = [
+      '/brand/seal-mm.svg',
+      'You&#x27;re invited',
+      'Madhusanka &amp; Madhumadhavi',
+      'Request the honour of your presence',
+      'Open invitation',
+      'Tap to begin',
+    ].map((text) => html.indexOf(text))
+    expect(order.every((at) => at >= 0)).toBe(true)
+    expect([...order].sort((a, b) => a - b)).toEqual(order)
+    expect(html).toMatch(/<p class="label-caps[^"]*">You&#x27;re invited<\/p>/)
+    expect(html).toMatch(/<p class="font-script[^"]*">Madhusanka &amp; Madhumadhavi<\/p>/)
+    expect(html).toMatch(/<p class="font-display[^"]*italic[^"]*">Request the honour of your presence<\/p>/)
+    expect(html).toMatch(/class="[^"]*text-seal-letter[^"]*"/)
+  })
+
+  it('has one enabled, 48 px "Open invitation" pill in surface, accent and primary', () => {
+    const buttons = html.match(/<button[^>]*>Open invitation<\/button>/g) ?? []
+    expect(buttons).toHaveLength(1)
+    const [button] = buttons
+    expect(button).not.toContain('disabled=""')
+    expect(button).toContain('type="button"')
+    for (const cls of ['label-caps', 'min-h-12', 'rounded-full', 'border-accent', 'bg-surface', 'text-primary']) {
+      expect(button).toContain(cls)
+    }
+  })
+
+  it('opens from a tap anywhere on the curtains, not just the button', () => {
+    expect(html).toMatch(/<div class="absolute inset-0 z-\[3\] cursor-pointer[^"]*"><div[^>]*curtain-velvet/)
+  })
+
+  it('animates only the seal and the hint before the tap (INV-2)', () => {
+    expect(html.match(/(?<!:)animate-[\w-]+/g)).toEqual(['animate-breathe', 'animate-tap-pulse'])
   })
 
   it('preloads the muted, inline film with its poster', () => {
@@ -35,6 +71,7 @@ describe('intro gate (REQ-01)', () => {
   it('renders 11 clouds and keeps "Skip intro" out of reach until the tap', () => {
     expect(html.match(/<img[^>]*src="\/intro\/cloud-\d\.png"/g)).toHaveLength(11)
     expect(html).toMatch(/<button[^>]*inert=""[^>]*>Skip intro<\/button>/)
+    expect(html).toMatch(/<button[^>]*min-h-12[^>]*>Skip intro<\/button>/)
   })
 
   it('keeps the seal and tap label still under reduced motion', () => {

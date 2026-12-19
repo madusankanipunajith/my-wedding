@@ -259,6 +259,26 @@
   }
 }
 
+/* Intro gate curtain: vertical velvet folds with a soft shade at the top and bottom; scales with the panel. */
+@utility curtain-velvet {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-wax-dark) 55%, transparent),
+      transparent 16%,
+      transparent 80%,
+      color-mix(in srgb, var(--color-wax-dark) 65%, transparent)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--color-wax-dark) 0%,
+      var(--color-wax) 4%,
+      var(--color-wax-light) 8%,
+      var(--color-wax) 12%,
+      var(--color-wax-dark) 16.667%
+    );
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
