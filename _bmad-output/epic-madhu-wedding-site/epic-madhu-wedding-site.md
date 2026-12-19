@@ -1,4 +1,4 @@
----
+﻿---
 type: epic
 title: "Guests open, read, and RSVP to the Madhu wedding invitation"
 okrs: [OKR-1, OKR-2]
@@ -90,7 +90,8 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 - **REQ-50 — Wish dots:** The phone wishes row shall show one dot per wish that marks the active wish and jumps to its wish.
 - **REQ-51 — Seal B:** The site shall use seal B, "Interlaced capitals", wherever the wax seal appears, including the favicon.
 - **REQ-52 — Footer butterflies:** WHEN the footer first comes into view, two butterflies shall fly in and come to rest on the footer seal.
-- **REQ-53 — Title honey drop:** WHEN a section title reveals, a single honey drop shall drip once beneath it.
+- **REQ-53 — Title honey drop:** WHEN a section title reveals or comes back into view, a single honey drop shall drip beneath it.
+- **REQ-54 — Curtain gate:** The intro gate shall show velvet curtains with seal B and an "Open invitation" button, and they shall part onto the ballet film when the guest opens it.
 
 ## Story Coverage Matrix
 
@@ -104,6 +105,7 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 | **S7** | Every seal on the site becomes seal B, "Interlaced capitals" | REQ-51 | INV-4 | — |
 | **S8** | Two butterflies fly in and land on the footer seal once | REQ-52 | INV-3, INV-4 | — |
 | **S9** | A honey drop drips once under each section title as it reveals | REQ-53 | INV-3, INV-4 | — |
+| **S10** | A guest opens velvet curtains with seal B and an "Open invitation" button onto the ballet film | REQ-54 | INV-2, INV-3, INV-4, INV-5 | — |
 | **S5** | A guest scrolls the full invitation, adds the wedding to a calendar, and shares a polished link | REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-38, REQ-39, REQ-41, REQ-42, REQ-46 | INV-3, INV-4, INV-5 | — |
 
 ## Done when
@@ -156,5 +158,8 @@ Guests open the link on their phone, enjoy the invitation, and RSVP in under a m
 - Decision (2026-12-18): The ballet film plays on every visit, so guests can watch it again; "Skip intro" is always available. REQ-03 reworded from "returning guests skip the film".
 - Decision (2026-12-18): `docs/DESIGN.md` and the brief now say the film plays on every visit, resolving the earlier repeat-visit conflict. DESIGN.md also now records: the calendar-heart and seal-heart exceptions, the wishes slider's two-animation exception, 48 px slider controls, the single-wish and fresh-5 s rules, wide-screen hero names at `clamp(40px, 7.8vw, 84px)`, no hero glow or parallax, the no-date placeholders, the placeholder music, the hidden `/admin` link, and the honey-pulse / honey-drip tokens.
 - Decision (2026-12-18): Enhancements after the first release ship as follow-up stories (S7 seal B, S8 footer butterflies, S9 title honey drop) and are recorded in a dated "Enhancements" section at the end of `docs/DESIGN.md`, which stays the single design file. A bee around section titles was declined as off-brand; the honey drop replaces it.
+- Decision (2026-12-19): The title honey drop drips again each time a title comes back into view (REQ-53 reworded; story 9 built that way).
+- Decision (2026-12-19): The intro gate becomes wax-rose velvet curtains with seal B, "You're invited", the names, "Request the honour of your presence" and an "Open invitation" button; they part onto the ballet film (REQ-54, S10). A personal greeting was declined: per-guest links stay a non-goal.
 - Decision (2026-12-18): Slider controls keep INV-5's 48 px over DESIGN.md's 44 px; the travelling light and progress fill are a named exception to the one-continuous-animation rule (owner to note it in DESIGN.md).
 - Decision (2026-12-17): The intro and hero are split into two stories so each fits one sitting; the gallery stays inside the full-invitation story (validator suggestion to split it declined, since it is optional content).
+

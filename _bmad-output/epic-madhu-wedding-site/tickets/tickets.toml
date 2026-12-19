@@ -135,3 +135,18 @@ after = []
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 10
+type = "story"
+title = "Guests open a velvet curtain gate onto the ballet"
+description = "The intro gate becomes wax-rose velvet curtains with seal B, the invitation lines and an Open invitation button; one tap starts the music and film and parts the curtains onto the ballet."
+verify = "On a 360px phone and desktop, the gate shows velvet curtains with seal B and an Open invitation button; one tap starts the music and parts the curtains onto the ballet film, then clouds and hero; reduced motion crossfades."
+covers = ["REQ-54"]
+invariants = ["INV-2", "INV-3", "INV-4", "INV-5"]
+context = ["docs/DESIGN.md", "docs/design/intro-mock.html", "public/brand/seal-mm.svg"]
+references = ["design — docs/DESIGN.md#enhancements", "design — docs/DESIGN.md#ballet-film-intro-about-75s-every-visit"]
+after = [4, 7]
+hitl = false
+risk = "medium"
+refine = true
