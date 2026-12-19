@@ -150,3 +150,18 @@ after = [4, 7]
 hitl = false
 risk = "medium"
 refine = true
+
+[[entry]]
+id = 11
+type = "story"
+title = "Footer butterflies flap in 3D and land slowly"
+description = "The footer butterflies' wings hinge and swing in 3D, and they fly in slowly, hover above the seal, settle, fold slowly and flutter once more before resting."
+verify = "On a 360px phone and desktop, the butterflies flap in 3D, drift in slowly, hover, settle on the seal, fold slowly, flutter once more and rest; reduced motion shows them already resting."
+covers = ["REQ-55"]
+invariants = ["INV-3", "INV-4"]
+context = ["docs/DESIGN.md", "public/brand/seal-mm.svg"]
+references = ["design — docs/DESIGN.md#enhancements"]
+after = [8]
+hitl = false
+risk = "low"
+refine = true
