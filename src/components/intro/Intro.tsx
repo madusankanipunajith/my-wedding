@@ -30,9 +30,6 @@ const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, 
 const filmBackdrop = 'radial-gradient(60% 75% at 50% 38%, #FCEEDB, #F0D9C2 55%, #E4C6AB)'
 const filmVignette =
   'linear-gradient(rgba(255,248,238,.9), rgba(255,248,238,.55) 14%, transparent 26%), radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(255,248,238,.5))'
-/** Near-`wax-dark` backing under the gate's lines, so cream text keeps AA contrast over the light folds. */
-const gateShade =
-  'radial-gradient(ellipse 380px 30% at 50% 58%, color-mix(in srgb, var(--color-wax-dark) 92%, transparent) 62%, transparent)'
 const fogGradient = 'radial-gradient(circle at 50% 55%, #fff, var(--color-surface) 75%)'
 
 /**
@@ -306,15 +303,14 @@ export function Intro({ onDone }: { onDone: () => void }) {
         </div>
         <div
           ref={gateContent}
-          className="relative grid size-full place-content-center justify-items-center gap-3 p-6 text-center text-seal-letter [text-shadow:0_1px_12px_var(--color-wax-dark)]"
-          style={{ background: gateShade }}
+          className="relative grid size-full place-content-center justify-items-center gap-3 p-6 text-center text-seal-letter [text-shadow:0_1px_2px_var(--color-wax-dark),0_1px_12px_var(--color-wax-dark)]"
         >
           <img
             src="/brand/seal-mm.svg"
             alt=""
             width={150}
             height={150}
-            className="h-auto w-[min(36vw,150px)] animate-breathe drop-shadow-[0_12px_16px_rgba(60,20,20,0.35)] motion-reduce:animate-none"
+            className="h-auto w-[min(36vw,150px)] seal-rim animate-breathe motion-reduce:animate-none"
           />
           <p className="label-caps mt-1">You&apos;re invited</p>
           <p className="font-script text-[clamp(34px,8vw,48px)] leading-[1.1]">

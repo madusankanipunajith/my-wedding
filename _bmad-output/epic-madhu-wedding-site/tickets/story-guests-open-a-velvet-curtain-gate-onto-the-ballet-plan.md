@@ -80,6 +80,7 @@ context:
 - Verified in headless Edge via DevTools protocol against `vite preview` (screenshots in `%TEMP%\curtain-check`): idle 360/1280, no music request before the tap, Enter, Space, corner tap, timeline (content 0 by 320 ms, panels off-screen by 1.5 s, Skip un-inerted at once), film blocked (gate visible until ~1.4 s over covered clouds, then clouds part and intro ends), reduced motion (panels unmoved, overlay at ~0.5 opacity at 200 ms, gone by 800 ms, music requested, film paused).
 
 - Review patches: the gate content block got a radial near-`wax-dark` shade behind the text (contrast); the `html` gutter background now clears `CURTAINS` ms after the tap on the film path; `watchFilm()` comment corrected; DOM tests gained a titles-stay-hidden check on film failure, a focus-on-mount check, and wider timing margins. The first shade used `ellipse max(40%, 300px) 28%`, which Edge rejects (the whole background was dropped); changed to `ellipse 380px 30%` and confirmed in headless Edge screenshots at 360 and 1280.
+- Owner feedback (2026-12-19): the dark centre shade looked like a blur and was removed. Instead the seal gets a `seal-rim` utility (thin `accent` rim, soft `seal-letter` halo, `wax-dark` drop shadow), and the gate text gets a tighter second `wax-dark` text-shadow for legibility. The small cream text over the light folds is below WCAG AA again; the owner chose the look over the shade.
 
 ## Plan Change Log
 

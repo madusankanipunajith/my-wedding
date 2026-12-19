@@ -279,6 +279,13 @@
     );
 }
 
+/* Intro gate seal: a thin gold rim and a soft cream halo lift the wax seal off the wax-coloured curtains. */
+@utility seal-rim {
+  filter: drop-shadow(0 0 1px var(--color-accent)) drop-shadow(0 0 1px var(--color-accent))
+    drop-shadow(0 0 14px color-mix(in srgb, var(--color-seal-letter) 55%, transparent))
+    drop-shadow(0 10px 14px color-mix(in srgb, var(--color-wax-dark) 70%, transparent));
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
