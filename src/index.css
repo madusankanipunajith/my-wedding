@@ -69,6 +69,9 @@
   --animate-tap-pulse: tap-pulse 1.8s var(--ease-in-out-silk) infinite;
   --animate-eq: eq 0.9s var(--ease-in-out-silk) infinite;
   --animate-wing-beat: wing-beat 180ms var(--ease-in-out-silk) infinite;
+  /* Three beats (1.08 s) cover the hover and most of the touch-down, then rest open so the fold can transition from there. */
+  --animate-wing-hover: wing-hover 360ms var(--ease-in-out-silk) 3;
+  --animate-wing-flutter: wing-flutter 700ms var(--ease-in-out-silk);
   --animate-heartbeat:
     heartbeat 1.6s var(--ease-in-out-silk) infinite, heartglow 1.6s var(--ease-in-out-silk) infinite;
 
@@ -119,10 +122,28 @@
     }
   }
 
-  /* `scale`, not `transform`, so the landing fold can transition on from wherever the beat stopped. */
+  /* Wings swing about the body line; `--wing-dir` is 1 on the left wing and -1 on the right so both lift towards the viewer. */
   @keyframes wing-beat {
     50% {
-      scale: 0.35 1;
+      transform: rotateY(calc(var(--wing-dir) * 70deg));
+    }
+  }
+
+  /* The same swing under its own name, so switching from the flight beat starts it afresh. */
+  @keyframes wing-hover {
+    50% {
+      transform: rotateY(calc(var(--wing-dir) * 70deg));
+    }
+  }
+
+  /* From folded upright, open once and fold again. */
+  @keyframes wing-flutter {
+    0%,
+    100% {
+      transform: rotateY(calc(var(--wing-dir) * 80deg));
+    }
+    50% {
+      transform: rotateY(calc(var(--wing-dir) * 15deg));
     }
   }
 
